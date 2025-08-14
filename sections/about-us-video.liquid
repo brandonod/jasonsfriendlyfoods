@@ -10,10 +10,15 @@
         <h5>FROM OUR FOUNDER</h5>
         <h2>Founded on Jason’s Childhood Love of Wholesome Ingredients, Snacks & Adventure</h2>
         <div class="video-container">
-            <video controls preload="metadata" >
+            <video controls preload="metadata">
+            {% if section.settings.about_us_video != blank %}
+                <source src="{{ section.settings.about_us_video | file_url }}" type="video/mp4">
+            {% else %}
                 <source src="{{ 'strawberrydrizzle.mp4' | asset_url }}" type="video/mp4">
-                Your browser does not support the video tag.
+            {% endif %}
+            Your browser does not support the video tag.
             </video>
+
             <button class="play-button" aria-label="Play">
                 <svg width="78" height="77" viewBox="0 0 78 77" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M38.9156 0.065918C31.3278 0.065918 23.9105 2.31594 17.6015 6.53147C11.2925 10.747 6.37529 16.7387 3.47159 23.7488C0.567892 30.759 -0.191848 38.4728 1.28845 45.9147C2.76874 53.3566 6.42258 60.1925 11.7879 65.5578C17.1533 70.9232 23.9891 74.577 31.4311 76.0573C38.873 77.5376 46.5868 76.7779 53.5969 73.8742C60.6071 70.9705 66.5988 66.0532 70.8143 59.7443C75.0298 53.4353 77.2798 46.0179 77.2798 38.4302C77.2798 33.3921 76.2875 28.4034 74.3595 23.7488C72.4315 19.0943 69.6057 14.865 66.0432 11.3026C62.4807 7.7401 58.2515 4.91421 53.5969 2.98623C48.9424 1.05824 43.9536 0.065918 38.9156 0.065918ZM31.2427 55.6941V21.1663L54.2613 38.4302L31.2427 55.6941Z" fill="#FE921E"/>
