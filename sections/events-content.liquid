@@ -1,61 +1,156 @@
 <section class="events__content">
-        <div class="blue-top-divider">    
-        <svg viewBox="0 0 1529 134" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d="M0.820312 0.5L1528.97 0.498047V88.9833C1528.97 88.9833 1491.22 127.702 1412.97 133.284C1261.95 144.056 1132.37 29.0394 980.966 32.8608C833.681 36.5783 727.713 121.916 580.466 117.1C450.694 112.856 348.674 22.3463 218.966 16.6769C119.307 12.3209 0.820312 93.3094 0.820312 93.3094V0.5Z" fill="#3895FF"/>
-        </svg>
-    </div> 
+  <div class="blue-top-divider">    
+    <svg viewBox="0 0 1529 134" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0.820312 0.5L1528.97 0.498047V88.9833C1528.97 88.9833 1491.22 127.702 1412.97 133.284C1261.95 144.056 1132.37 29.0394 980.966 32.8608C833.681 36.5783 727.713 121.916 580.466 117.1C450.694 112.856 348.674 22.3463 218.966 16.6769C119.307 12.3209 0.820312 93.3094 0.820312 93.3094V0.5Z" fill="#3895FF"/>
+    </svg>
+  </div> 
 
-    <div class="events__header--text">
-        <h4>IN NORTHERN CALIFORNIA STORES</h4>
-        <h2>Our Current Locations</h2>
-    </div>
+  <div class="events__header--text">
+    <h4>{{ section.settings.subheading }}</h4>
+    <h2>{{ section.settings.heading }}</h2>
+  </div>
 
-    <div class="events__header--columns">
+  <div class="events__header--columns">
+    {% for block in section.blocks %}
+      {% if block.type == 'city' %}
         <div class="events__header--column">
-            <div class="events__header--icon">
-                <svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16.8583 36.8516C17.8683 37.685 18.9217 38.4466 20 39.19C21.0807 38.4565 22.1289 37.6763 23.1417 36.8516C24.83 35.4653 26.4189 33.9622 27.8967 32.3533C31.3033 28.6283 35 23.2283 35 17.1666C35 15.1968 34.612 13.2463 33.8582 11.4264C33.1044 9.60649 31.9995 7.9529 30.6066 6.56002C29.2137 5.16715 27.5601 4.06225 25.7403 3.30843C23.9204 2.55461 21.9698 2.16663 20 2.16663C18.0302 2.16663 16.0796 2.55461 14.2597 3.30843C12.4399 4.06225 10.7863 5.16715 9.3934 6.56002C8.00052 7.9529 6.89563 9.60649 6.14181 11.4264C5.38799 13.2463 5 15.1968 5 17.1666C5 23.2283 8.69667 28.6266 12.1033 32.3533C13.581 33.9628 15.1699 35.4648 16.8583 36.8516ZM20 22.5833C18.5634 22.5833 17.1857 22.0126 16.1698 20.9968C15.154 19.981 14.5833 18.6032 14.5833 17.1666C14.5833 15.73 15.154 14.3523 16.1698 13.3365C17.1857 12.3206 18.5634 11.75 20 11.75C21.4366 11.75 22.8143 12.3206 23.8302 13.3365C24.846 14.3523 25.4167 15.73 25.4167 17.1666C25.4167 18.6032 24.846 19.981 23.8302 20.9968C22.8143 22.0126 21.4366 22.5833 20 22.5833Z" fill="#E8274A"/>
-                </svg>
-                <h3>Etna, CA</h3>
-            </div>
+          <div class="events__header--icon">
+            <!-- pin svg -->
+            <svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16.8583 36.8516C17.8683 37.685 18.9217 38.4466 20 39.19C21.0807 38.4565 22.1289 37.6763 23.1417 36.8516C24.83 35.4653 26.4189 33.9622 27.8967 32.3533C31.3033 28.6283 35 23.2283 35 17.1666C35 15.1968 34.612 13.2463 33.8582 11.4264C33.1044 9.60649 31.9995 7.9529 30.6066 6.56002C29.2137 5.16715 27.5601 4.06225 25.7403 3.30843C23.9204 2.55461 21.9698 2.16663 20 2.16663C18.0302 2.16663 16.0796 2.55461 14.2597 3.30843C12.4399 4.06225 10.7863 5.16715 9.3934 6.56002C8.00052 7.9529 6.89563 9.60649 6.14181 11.4264C5.38799 13.2463 5 15.1968 5 17.1666C5 23.2283 8.69667 28.6266 12.1033 32.3533C13.581 33.9628 15.1699 35.4648 16.8583 36.8516ZM20 22.5833C18.5634 22.5833 17.1857 22.0126 16.1698 20.9968C15.154 19.981 14.5833 18.6032 14.5833 17.1666C14.5833 15.73 15.154 14.3523 16.1698 13.3365C17.1857 12.3206 18.5634 11.75 20 11.75C21.4366 11.75 22.8143 12.3206 23.8302 13.3365C24.846 14.3523 25.4167 15.73 25.4167 17.1666C25.4167 18.6032 24.846 19.981 23.8302 20.9968C22.8143 22.0126 21.4366 22.5833 20 22.5833Z" fill="#E8274A"/>
+            </svg>
+            <h3>{{ block.settings.city_name }}</h3>
+          </div>
 
-            <div class="events__locations">
-                <h5>Address 1</h5>
-                <a href="https://maps.google.com/?q=123+Main+St,+Etna,+CA" target="_blank" class="get-directions-link">Get Directions</a>
-            </div>
+          <div class="events__locations">
+            {% for i in (1..5) %}
+              {% assign address = block.settings["address_" | append: i] %}
+              {% assign link = block.settings["link_" | append: i] %}
+              {% if address != blank %}
+                <h5>{{ address }}</h5>
+                {% if link != blank %}
+                  <a href="{{ link }}" target="_blank" class="get-directions-link">Get Directions</a>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
         </div>
-        <div class="events__header--column">
-            <div class="events__header--icon">
-                <svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16.8583 36.8516C17.8683 37.685 18.9217 38.4466 20 39.19C21.0807 38.4565 22.1289 37.6763 23.1417 36.8516C24.83 35.4653 26.4189 33.9622 27.8967 32.3533C31.3033 28.6283 35 23.2283 35 17.1666C35 15.1968 34.612 13.2463 33.8582 11.4264C33.1044 9.60649 31.9995 7.9529 30.6066 6.56002C29.2137 5.16715 27.5601 4.06225 25.7403 3.30843C23.9204 2.55461 21.9698 2.16663 20 2.16663C18.0302 2.16663 16.0796 2.55461 14.2597 3.30843C12.4399 4.06225 10.7863 5.16715 9.3934 6.56002C8.00052 7.9529 6.89563 9.60649 6.14181 11.4264C5.38799 13.2463 5 15.1968 5 17.1666C5 23.2283 8.69667 28.6266 12.1033 32.3533C13.581 33.9628 15.1699 35.4648 16.8583 36.8516ZM20 22.5833C18.5634 22.5833 17.1857 22.0126 16.1698 20.9968C15.154 19.981 14.5833 18.6032 14.5833 17.1666C14.5833 15.73 15.154 14.3523 16.1698 13.3365C17.1857 12.3206 18.5634 11.75 20 11.75C21.4366 11.75 22.8143 12.3206 23.8302 13.3365C24.846 14.3523 25.4167 15.73 25.4167 17.1666C25.4167 18.6032 24.846 19.981 23.8302 20.9968C22.8143 22.0126 21.4366 22.5833 20 22.5833Z" fill="#E8274A"/>
-                </svg>
-                <h3>Location 2</h3>
-            </div>
-            <div class="events__locations">
-                <h5>Address 2</h5>
-                <a href="#" target="_blank" class="get-directions-link">Get Directions</a>
-            </div>
-        </div>
-        <div class="events__header--column">
-            <div class="events__header--icon">
-                <svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16.8583 36.8516C17.8683 37.685 18.9217 38.4466 20 39.19C21.0807 38.4565 22.1289 37.6763 23.1417 36.8516C24.83 35.4653 26.4189 33.9622 27.8967 32.3533C31.3033 28.6283 35 23.2283 35 17.1666C35 15.1968 34.612 13.2463 33.8582 11.4264C33.1044 9.60649 31.9995 7.9529 30.6066 6.56002C29.2137 5.16715 27.5601 4.06225 25.7403 3.30843C23.9204 2.55461 21.9698 2.16663 20 2.16663C18.0302 2.16663 16.0796 2.55461 14.2597 3.30843C12.4399 4.06225 10.7863 5.16715 9.3934 6.56002C8.00052 7.9529 6.89563 9.60649 6.14181 11.4264C5.38799 13.2463 5 15.1968 5 17.1666C5 23.2283 8.69667 28.6266 12.1033 32.3533C13.581 33.9628 15.1699 35.4648 16.8583 36.8516ZM20 22.5833C18.5634 22.5833 17.1857 22.0126 16.1698 20.9968C15.154 19.981 14.5833 18.6032 14.5833 17.1666C14.5833 15.73 15.154 14.3523 16.1698 13.3365C17.1857 12.3206 18.5634 11.75 20 11.75C21.4366 11.75 22.8143 12.3206 23.8302 13.3365C24.846 14.3523 25.4167 15.73 25.4167 17.1666C25.4167 18.6032 24.846 19.981 23.8302 20.9968C22.8143 22.0126 21.4366 22.5833 20 22.5833Z" fill="#E8274A"/>
-                </svg>
-                <h3>Location 3</h3>
-            </div>
-            <div class="events__locations">
-                <h5>Address 3</h5>
-                <a href="#" target="_blank" class="get-directions-link">Get Directions</a>
-            </div>
-        </div>
-    </div>
+      {% endif %}
+    {% endfor %}
+  </div>
 
-    <div class="events__cta">   
-        <div class="events__cta--card">
-            <h4>Looking to place our products in your store?</h4>
-                <div class="red-btn-wrapper">
-                    <button class="red-btn">Contact Us</button>
-                </div>
-        </div>
+  <div class="events__cta">   
+    <div class="events__cta--card">
+      <h4>{{ section.settings.cta_text }}</h4>
+      <div class="red-btn-wrapper">
+        <a href="{{ section.settings.cta_link }}" class="red-btn">{{ section.settings.cta_button }}</a>
+      </div>
     </div>
+  </div>
 </section>
+
+{% schema %}
+{
+  "name": "Events Locations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "IN NORTHERN CALIFORNIA STORES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Current Locations"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Looking to place our products in your store?"
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "CTA Button Label",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "city",
+      "name": "City Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "city_name",
+          "label": "City Name",
+          "default": "Etna, CA"
+        },
+        {
+          "type": "text",
+          "id": "address_1",
+          "label": "Address 1"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Map Link 1"
+        },
+        {
+          "type": "text",
+          "id": "address_2",
+          "label": "Address 2"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Map Link 2"
+        },
+        {
+          "type": "text",
+          "id": "address_3",
+          "label": "Address 3"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Map Link 3"
+        },
+        {
+          "type": "text",
+          "id": "address_4",
+          "label": "Address 4"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "Map Link 4"
+        },
+        {
+          "type": "text",
+          "id": "address_5",
+          "label": "Address 5"
+        },
+        {
+          "type": "url",
+          "id": "link_5",
+          "label": "Map Link 5"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Events Locations"
+    }
+  ]
+}
+{% endschema %}
