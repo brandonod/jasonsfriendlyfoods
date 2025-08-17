@@ -7,11 +7,11 @@
 </div>
 
     <div class="aboutus__video--content">
-        <h5>FROM OUR FOUNDER</h5>
-        <h2>Founded on Jason’s Childhood Love of Wholesome Ingredients, Snacks & Adventure</h2>
+        <h5>{{ section.settings.founder_subheading }}</h5>
+        <h2>{{ section.settings.founder_heading }}</h2>
         <div class="video-container">
             <video controls preload="metadata">
-            {% if section.settings.about_us_video != blank %}
+            {% if settings.about_us_video != blank %}
                 <source src="{{ section.settings.about_us_video | file_url }}" type="video/mp4">
             {% else %}
                 <source src="{{ 'strawberrydrizzle.mp4' | asset_url }}" type="video/mp4">
@@ -63,3 +63,28 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 </section>  
+
+{% schema %}
+{
+  "name": "About Us Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "founder_subheading",
+      "label": "Founder Subheading",
+      "default": "FROM OUR FOUNDER"
+    },
+    {
+      "type": "text",
+      "id": "founder_heading",
+      "label": "Founder Heading",
+      "default": "Founded on Jason’s Childhood Love of Wholesome Ingredients, Snacks & Adventure"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Section"
+    }
+  ]
+}
+{% endschema %}

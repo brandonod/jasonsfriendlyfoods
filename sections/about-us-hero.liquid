@@ -1,7 +1,7 @@
 <section class="aboutus__hero">
     <div class="aboutus__hero--content">
-        <h5>Our Story</h5>
-        <h1>Made to Order Snacks With Friendly Ingredients</h1>
+        <h5>{{ section.settings.subheading }}</h5>
+        <h1>{{ section.settings.heading }}</h1>
 
         <div class="jason-childhood-content aboutus-content">
 
@@ -47,3 +47,28 @@
     </div>
 
 </section>
+
+{% schema %}
+{
+  "name": "About Us Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made to Order Snacks With Friendly Ingredients"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -64,15 +64,61 @@
                         <div class="flavor-text">
                             <p>Wait There's More?</p>
                         </div>
-                        <p class="h5-poppins">MY LATEST ADVENTURE</p>
-                        <h2>JULY 2025</h2>
-                        <p class="rammetto-body">I'm biking through Yreka! If you can't catch up to me, I might tell you my next friendly food.</p>
+                        <p class="h5-poppins">{{ section.settings.subheading }}</p>
+                        <h2>{{ section.settings.heading }}</h2>
+                        <p class="rammetto-body">{{ section.settings.description }}</p>
                     </div>
 
                     <div class="last-adventure-card biking-image-wrapper">
+                        {% if section.settings.image != blank %}
+                        <img src="{{ section.settings.image | image_url }}" alt="{{ section.settings.image_alt }}" class="adventure-image">
+                        {% else %}
                         <img src="{{ 'biking.png' | asset_url }}" alt="Placeholder Image" class="adventure-image">
+                        {% endif %}
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    {% schema %}
+{
+  "name": "About Us Adventure",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "MY LATEST ADVENTURE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "JULY 2025"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "I'm biking through Yreka! If you can't catch up to me, I might tell you my next friendly food."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Adventure Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text",
+      "default": "Adventure Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Adventure"
+    }
+  ]
+}
+{% endschema %}

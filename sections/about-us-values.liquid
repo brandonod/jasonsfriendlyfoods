@@ -1,48 +1,81 @@
 <section class="value-prop-testimonials">
-    
-     
   <div class="value-prop-content-wrapper">
-      <div class="value-prop-content">
-        <h2>What We Care About <span class="strawberry">... A Lot</span></h2>
-        <div class="testimonials">
-            <div class="pink-testimonial-wrapper">
-                <div class="testimonial">
-                    <p class="we-care-text-poppins">Uncomprimising Quality</p>
-                  <p class="thick-rametto">If it’s not the best, it’s not invited to the chocolate party.</p>
-                    <div class="testimonial-author">
-                
-                    </div>
-                </div>
-            </div>
+    <div class="value-prop-content">
+      <h2>
+        {{ section.settings.heading }} 
+        <span class="strawberry">{{ section.settings.heading_highlight }}</span>
+      </h2>
 
+      <div class="testimonials">
+        {% for block in section.blocks %}
+          {% if block.type == 'value' %}
             <div class="pink-testimonial-wrapper">
-                <div class="testimonial">
-                    <p class="we-care-text-poppins">INCLUSIVE ENJOYMENT</p>
-                  <p class="thick-rametto">Chocolate for everyone — no gluten, dairy, soy, Fillers, preservatives...</p>
-                    <div class="testimonial-author">
-                
-                    </div>
-                </div>
+              <div class="testimonial">
+                <p class="we-care-text-poppins">{{ block.settings.title }}</p>
+                <p class="thick-rametto">{{ block.settings.description }}</p>
+              </div>
             </div>
-
-            <div class="pink-testimonial-wrapper">
-                <div class="testimonial">
-                    <p class="we-care-text-poppins">LOCAL & SMALL BIZ  SUPPORT</p>
-                  <p class="thick-rametto">We’d rather shop at Bob’s Raspberry Farm than Big Box Berry Mart.</p>
-                    <div class="testimonial-author">
-                
-                    </div>
-                </div>
-            </div>
-
+          {% elsif block.type == 'cta' %}
             <div class="testimonial last">
-                <h2>See for yourself.</h2>
-                <div class="red-btn-wrapper red-btn-wrapper-white">
-                    <button class="red-btn">GET YOUR SNACKS</button>
-                </div>
+              <h2>{{ block.settings.cta_heading }}</h2>
+              <div class="red-btn-wrapper red-btn-wrapper-white">
+                <a href="{{ block.settings.cta_link }}" class="red-btn">{{ block.settings.cta_label }}</a>
+              </div>
             </div>
-            
-        </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
   </div>
-
 </section>
+
+{% schema %}
+{
+  "name": "About Us Values",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "What We Care About"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading Highlight",
+      "default": "... A Lot"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value Item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Value Title", "default": "Uncompromising Quality" },
+        { "type": "textarea", "id": "description", "label": "Value Description", "default": "If it’s not the best, it’s not invited to the chocolate party." }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Call to Action",
+      "settings": [
+        { "type": "text", "id": "cta_heading", "label": "CTA Heading", "default": "See for yourself." },
+        { "type": "text", "id": "cta_label", "label": "CTA Button Text", "default": "GET YOUR SNACKS" },
+        { "type": "url", "id": "cta_link", "label": "CTA Button Link", "default": "/collections/all" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Values",
+      "blocks": [
+        { "type": "value" },
+        { "type": "value" },
+        { "type": "value" },
+        { "type": "cta" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
