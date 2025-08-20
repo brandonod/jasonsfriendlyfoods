@@ -4,51 +4,40 @@
 
 <section class="best-sellers">
   <div class="paper-top"></div>
-  <div class="top-ofsection-text">
-    <h4 class="section-preheader">Best Sellers</h4>
-    <h1>“The Best Chocolate I’ve Ever Had”</h1>
-    <h4 class="section-preheader">-A Lot Of People</h4>
-  </div>
+  <div class="best-sellers__container">
+    <div class="top-ofsection-text">
+      <h4 class="section-preheader">Best Sellers</h4>
+      <h1>“The Best Chocolate I’ve Ever Had”</h1>
+      <h4 class="section-preheader">-A Lot Of People</h4>
+    </div>
 
-  <div class="parent">
-    <div class="div1">
-      {% if section.settings.custom_image1 != blank %}
-        <img src="{{ section.settings.custom_image1 | image_url: width: 600 }}" alt="Best Seller 1">
-      {% else %}
-        <img src="{{ product1.featured_image | image_url: width: 600 }}" alt="{{ product1.title }}">
-      {% endif %}
-      <div class="product-info lavendar-sea-salt-bark">
-        <h5>{{ product1.title }}</h5>
-        <a href="{{ product1.url }}"><span class="price">{{ product1.price | money }}</span></a>
+      <div class="shop-page__container">
+        {% if product1 %}
+          <div class="product-card" data-categories="{{ product1.product_type | handleize }} {{ product1.tags | join: ' ' }} {{ product1.collections | map: 'handle' | join: ' ' }}">
+            {% render 'product-card', product: product1 %}
+          </div>
+        {% endif %}
+
+        {% if product2 %}
+          <div class="product-card" data-categories="{{ product2.product_type | handleize }} {{ product2.tags | join: ' ' }} {{ product2.collections | map: 'handle' | join: ' ' }}">
+            {% render 'product-card', product: product2 %}
+          </div>
+        {% endif %}
+
+        {% if product3 %}
+          <div class="product-card" data-categories="{{ product3.product_type | handleize }} {{ product3.tags | join: ' ' }} {{ product3.collections | map: 'handle' | join: ' ' }}">
+            {% render 'product-card', product: product3 %}
+          </div>
+        {% endif %}
       </div>
-    </div>
-    <div class="div2">
-      {% if section.settings.custom_image2 != blank %}
-        <img src="{{ section.settings.custom_image2 | image_url: width: 600 }}" alt="Best Seller 2">
-      {% else %}
-        <img src="{{ product2.featured_image | image_url: width: 600 }}" alt="{{ product2.title }}">
-      {% endif %}
-      <div class="product-info salted-caramel-bark">
-        <h5>{{ product2.title }}</h5>
-        <a href="{{ product2.url }}" <span class="price">{{ product2.price | money }}</span></a>
-      </div>
-    </div>
-    <div class="div3">
-      {% if section.settings.custom_image3 != blank %}
-        <img src="{{ section3.settings.custom_image3 | image_url: width: 600 }}" alt="Best Seller 3">
-      {% else %}
-        <img src="{{ product3.featured_image | image_url: width: 600 }}" alt="{{ product3.title }}">
-      {% endif %}
-      <div class="product-info raspbery-chocolate-bark">
-        <h5>{{ product3.title }}</h5>
-        <a href="{{ product3.url }}" <span class="price">{{ product3.price | money }}</span></a>
-      </div>
+
+    
+    <div class="red-btn-wrapper">
+      <a href="{{ section.settings.shop_button_link }}" class="red-btn">
+        {{ section.settings.shop_button_text }}
+      </a>
     </div>
   </div>
-  
-    <div class="red-btn-wrapper">
-        <button class="red-btn">Shop All Chocolate</button>
-    </div>
 </section>
 
 {% schema %}
@@ -69,6 +58,18 @@
       "type": "image_picker",
       "id": "custom_image3",
       "label": "Custom Image 3"
+    },
+    {
+      "type": "text",
+      "id": "shop_button_text",
+      "label": "Button Text",
+      "default": "Shop All Chocolate"
+    },
+    {
+      "type": "url",
+      "id": "shop_button_link",
+      "label": "Button Link",
+      "default": "/collections/all"
     }
   ],
   "presets": [

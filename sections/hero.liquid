@@ -13,7 +13,10 @@
     <h3 class="subheadline">{{ section.settings.subheadline }}</h3>
     <h1>{{ section.settings.headline }}</h1>
     <div class="red-btn-wrapper">
-      <button class="red-btn">{{ section.settings.button }}</button>
+      <a href="/collections/all" class="red-btn">
+        {{ section.settings.button }}
+      </a>
+
     </div>
   </div>
 </section>
@@ -45,6 +48,12 @@
       "id": "button",
       "label": "Button text",
       "default": "SHOP ALL FRIENDLY FOODS"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
     }
   ],
   "presets": [

@@ -1,26 +1,90 @@
 <section class="tradeshow__section">
-    <div class="tradeshow__container">
-        <div class="tradeshow__header">
-            <h4>EVENTS</h4>
-            <h2>Want to say hello? <br>Meet us at our next trade show</h2>
-        </div>
-        <div class="tradeshow__block">
-            <div class="tradeshow__block--image">
-                <img src="{{ 'jason-biking-tradeshow.png' | asset_url }}" alt="Event Image">
-            </div>
-            <div class="tradeshow__block--content">
-                <span class="tradeshow__date">June 15, 2024</span>
-                <h3 class="tradeshow__title">Summer Food Expo</h3>
-                <div class="tradeshow__location-row">
-                    <svg width="20" height="20" fill="none" viewBox="0 0 40 41" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16.8583 36.8516C17.8683 37.685 18.9217 38.4466 20 39.19C21.0807 38.4565 22.1289 37.6763 23.1417 36.8516C24.83 35.4653 26.4189 33.9622 27.8967 32.3533C31.3033 28.6283 35 23.2283 35 17.1666C35 15.1968 34.612 13.2463 33.8582 11.4264C33.1044 9.60649 31.9995 7.9529 30.6066 6.56002C29.2137 5.16715 27.5601 4.06225 25.7403 3.30843C23.9204 2.55461 21.9698 2.16663 20 2.16663C18.0302 2.16663 16.0796 2.55461 14.2597 3.30843C12.4399 4.06225 10.7863 5.16715 9.3934 6.56002C8.00052 7.9529 6.89563 9.60649 6.14181 11.4264C5.38799 13.2463 5 15.1968 5 17.1666C5 23.2283 8.69667 28.6266 12.1033 32.3533C13.581 33.9628 15.1699 35.4648 16.8583 36.8516ZM20 22.5833C18.5634 22.5833 17.1857 22.0126 16.1698 20.9968C15.154 19.981 14.5833 18.6032 14.5833 17.1666C14.5833 15.73 15.154 14.3523 16.1698 13.3365C17.1857 12.3206 18.5634 11.75 20 11.75C21.4366 11.75 22.8143 12.3206 23.8302 13.3365C24.846 14.3523 25.4167 15.73 25.4167 17.1666C25.4167 18.6032 24.846 19.981 23.8302 20.9968C22.8143 22.0126 21.4366 22.5833 20 22.5833Z" fill="#E8274A"/>
-                    </svg>
-                    <span class="tradeshow__location-text">San Francisco Convention Center</span>
-                </div>
-                <p class="tradeshow__description">
-                    Join us at the Summer Food Expo to discover our latest products, meet our team, and enjoy delicious samples. We look forward to connecting with you!
-                </p>
-            </div>
-        </div>
+  <div class="tradeshow__container">
+    <div class="tradeshow__header">
+      <h4>EVENTS</h4>
+      <h2>{{ section.settings.heading }}</h2>
     </div>
+    <div class="tradeshow__block">
+      <div class="tradeshow__block--image">
+        {% if section.settings.image != blank %}
+          <img 
+            src="{{ section.settings.image | image_url: width: 800 }}" 
+            alt="{{ section.settings.image.alt | escape }}" 
+            loading="lazy">
+        {% endif %}
+      </div>
+      <div class="tradeshow__block--content">
+        {% if section.settings.date != blank %}
+          <span class="tradeshow__date">{{ section.settings.date }}</span>
+        {% endif %}
+
+        {% if section.settings.title != blank %}
+          <h3 class="tradeshow__title">{{ section.settings.title }}</h3>
+        {% endif %}
+
+        {% if section.settings.location != blank %}
+          <div class="tradeshow__location-row">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6437 27.2638C13.4012 27.8888 14.1912 28.46 15 29.0175C15.8105 28.4674 16.5967 27.8823 17.3563 27.2638C18.6225 26.224 19.8142 25.0967 20.9225 23.89C23.4775 21.0962 26.25 17.0463 26.25 12.5C26.25 11.0226 25.959 9.55972 25.3936 8.19481C24.8283 6.8299 23.9996 5.58971 22.955 4.54505C21.9103 3.50039 20.6701 2.67172 19.3052 2.10636C17.9403 1.54099 16.4774 1.25 15 1.25C13.5226 1.25 12.0597 1.54099 10.6948 2.10636C9.3299 2.67172 8.08971 3.50039 7.04505 4.54505C6.00039 5.58971 5.17172 6.8299 4.60636 8.19481C4.04099 9.55972 3.75 11.0226 3.75 12.5C3.75 17.0463 6.5225 21.095 9.0775 23.89C10.1858 25.0971 11.3775 26.2236 12.6437 27.2638ZM15 16.5625C13.9226 16.5625 12.8892 16.1345 12.1274 15.3726C11.3655 14.6108 10.9375 13.5774 10.9375 12.5C10.9375 11.4226 11.3655 10.3892 12.1274 9.62738C12.8892 8.86551 13.9226 8.4375 15 8.4375C16.0774 8.4375 17.1108 8.86551 17.8726 9.62738C18.6345 10.3892 19.0625 11.4226 19.0625 12.5C19.0625 13.5774 18.6345 14.6108 17.8726 15.3726C17.1108 16.1345 16.0774 16.5625 15 16.5625Z" fill="#4C1E0F"/>
+            </svg>
+            <span class="tradeshow__location-text">{{ section.settings.location }}</span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <p class="tradeshow__description">
+            {{ section.settings.description }}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </section>
+
+{% schema %}
+{
+  "name": "Tradeshow Event",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Header text",
+      "default": "Want to say hello? <br>Meet us at our next trade show"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Event image"
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "Event date",
+      "default": "June 15, 2024"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Event title",
+      "default": "Summer Food Expo"
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Event location",
+      "default": "San Francisco Convention Center"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Event description",
+      "default": "Join us at the Summer Food Expo to discover our latest products, meet our team, and enjoy delicious samples. We look forward to connecting with you!"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tradeshow Event"
+    }
+  ]
+}
+{% endschema %}

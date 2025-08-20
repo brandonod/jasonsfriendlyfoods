@@ -1,0 +1,98 @@
+
+<section>
+    <div class="cart-page">
+      <div class="container">
+        {% if cart.item_count > 0 %}
+          <header class="cart-header">
+            <h1>Your Cart</h1>
+          </header>
+    
+          <div class="cart-items">
+            {% for item in cart.items %}
+              <div class="cart-item">
+                <div class="item-image">
+                  {% if item.image %}
+                    <img src="{{ item.image | img_url: '120x120' }}" alt="{{ item.title }}" loading="lazy">
+                  {% else %}
+                    <div class="no-image">No Image</div>
+                  {% endif %}
+                </div>
+    
+                <div class="item-details">
+                  <h3 class="item-title">{{ item.product.title }}</h3>
+                  {% unless item.variant.title == 'Default Title' %}
+                    <p class="item-variant">{{ item.variant.title }}</p>
+                  {% endunless %}
+                  <p class="item-price">{{ item.price | money }}</p>
+                  <p class="item-quantity">Qty: {{ item.quantity }}</p>
+                </div>
+    
+                <div class="item-total">
+                  <p class="line-total">{{ item.line_price | money }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+    
+          <div class="cart-footer">
+            <div class="cart-total">
+              <h2>Total: {{ cart.total_price | money }}</h2>
+            </div>
+    
+            <div class="cart-actions">
+              <div class="red-btn-wrapper">
+                <button type="button" class="red-btn checkout-btn" onclick="window.location.href='/checkout'">
+                  Proceed to Checkout
+                </button>
+              </div>
+    
+              <div class="green-btn-wrapper">
+                <a href="{{ routes.collections_url }}" class="green-btn continue-shopping">
+                  Continue Shopping
+                </a>
+              </div>
+            </div>
+          </div>
+    
+        {% else %}
+          <div class="empty-cart">
+            <h1>Your cart is empty</h1>
+            <p>Looks like you haven't added anything to your cart yet.</p>
+            <div class="red-btn-wrapper">
+              <a href="{{ routes.collections_url }}" class="red-btn">Start Shopping</a>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Cart Page Settings"
+    },
+    {
+      "type": "text",
+      "id": "empty_cart_message",
+      "label": "Empty Cart Message",
+      "default": "Your cart is empty"
+    },
+    {
+      "type": "text",
+      "id": "continue_shopping_text",
+      "label": "Continue Shopping Button Text",
+      "default": "Continue Shopping"
+    },
+    {
+      "type": "text",
+      "id": "checkout_button_text",
+      "label": "Checkout Button Text",
+      "default": "Proceed to Checkout"
+    }
+  ]
+}
+{% endschema %}

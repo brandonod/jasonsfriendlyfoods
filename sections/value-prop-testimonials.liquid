@@ -1,85 +1,91 @@
 <section class="value-prop-testimonials">
-    <div class="paper-bottom"></div>
-
-    
+        <div class="paper-bottom"></div>
+        
       <div class="custom-shape-divider-bottom-1754329452">
             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
             </svg>
      </div>
-     
+
   <div class="value-prop-content-wrapper">
       <div class="value-prop-content">
         <h2>What Real People Are Saying <span class="pink-text">About Our Really Friendly Food</span></h2>
         <div class="testimonials">
+            {% for block in section.blocks %}
             <div class="testimonial">
                 <div class="stars">
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
+                    <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
+                    <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
+                    <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
+                    <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
+                    <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
                 </div>
-              <p class="h4-poppins">"I love that I can enjoy chocolate without feeling guilty. These snacks are a game changer!"</p>
+
+                <p class="h4-poppins">"{{ block.settings.testimonial_text }}"</p>
+
                 <div class="testimonial-author">
+                    {% if block.settings.testimonial_image %}
+                    <img src="{{ block.settings.testimonial_image | image_url }}" alt="{{ block.settings.testimonial_name }}">
+                    {% else %}
                     <img src="{{ 'place-holder.png' | asset_url }}" alt="Author Image">
-                    <p class="h4-poppins grey">Jane Doe</p>
+                    {% endif %}
+                    <p class="h4-poppins grey">{{ block.settings.testimonial_name }}</p>
                 </div>
             </div>
-
-            <div class="testimonial">
-                <div class="stars">
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                </div>
-              <p class="h4-poppins">"I love that I can enjoy chocolate without feeling guilty. These snacks are a game changer!"</p>
-                <div class="testimonial-author">
-                    <img src="{{ 'place-holder.png' | asset_url }}" alt="Author Image">
-                    <p class="h4-poppins grey">Jane Doe</p>
-                </div>
-            </div>
-
-            <div class="testimonial">
-                <div class="stars">
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                   <img src="{{ 'star-icon.svg' | asset_url }}" alt="Star Icon">
-
-                </div>
-              <p class="h4-poppins">"I love that I can enjoy chocolate without feeling guilty. These snacks are a game changer!"</p>
-                <div class="testimonial-author">
-                    <img src="{{ 'place-holder.png' | asset_url }}" alt="Author Image">
-                    <p class="h4-poppins grey">Jane Doe</p>
-                </div>
-            </div>
+            {% endfor %}
 
             <div class="testimonial last">
-                <h2>See for yourself.</h2>
+                <h2>See for<br> yourself.</h2>
                 <div class="red-btn-wrapper red-btn-wrapper-white">
                     <button class="red-btn">Shop All Chocolate</button>
                 </div>
             </div>
             
         </div>
-  </div>
+    </div>
 
+  </div>
 </section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "testimonial_image",
+          "label": "Author Image"
+        },
+        {
+          "type": "text",
+          "id": "testimonial_name",
+          "label": "Author Name",
+          "default": "Jane Doe"
+        },
+        {
+          "type": "textarea",
+          "id": "testimonial_text",
+          "label": "Testimonial Text",
+          "default": "I love that I can enjoy chocolate without feeling guilty. These snacks are a game changer!"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "category": "Sections",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

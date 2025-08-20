@@ -24,16 +24,20 @@
 
           <div class="events__locations">
             {% for i in (1..5) %}
-              {% assign address = block.settings["address_" | append: i] %}
-              {% assign link = block.settings["link_" | append: i] %}
-              {% if address != blank %}
+                {% assign address_key = 'address_' | append: i %}
+                {% assign link_key = 'link_' | append: i %}
+
+                {% capture address %}{{ block.settings[address_key] }}{% endcapture %}
+                {% capture link %}{{ block.settings[link_key] }}{% endcapture %}
+
+                {% if address != blank %}
                 <h5>{{ address }}</h5>
                 {% if link != blank %}
-                  <a href="{{ link }}" target="_blank" class="get-directions-link">Get Directions</a>
+                    <a href="{{ link }}" target="_blank" class="get-directions-link">Get Directions</a>
                 {% endif %}
-              {% endif %}
+                {% endif %}
             {% endfor %}
-          </div>
+            </div>
         </div>
       {% endif %}
     {% endfor %}
