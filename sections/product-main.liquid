@@ -92,7 +92,7 @@
                         </label>
                     </div>
             
-                    <div class="purchase-option__frequency">
+                    <div class="purchase-option__frequency"><div class="subscriptions_app_embed_block"></div>
                         <select class="frequency-select">
                         <option value="">CHOOSE YOUR FREQUENCY</option>
                         <option value="weekly">Every Week</option>
@@ -144,22 +144,24 @@
             </div>
         
             <!-- Add to Cart Section -->
-            <div class="product__cart">
-                <form action="/cart/add" method="post" enctype="multipart/form-data" class="product__form">
+           <div class="product__cart">
+            <form id="product-form" class="product__form">
                 <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                <div class="red-btn-wrapper">
-                    <button type="submit" class="btn product-btn">
-                        ADD TO CART
-                    </button>
-                </div>
-                </form>
-        
+                
                 <div class="quantity-selector">
                 <button type="button" class="quantity-selector__btn quantity-selector__btn--minus">-</button>
                 <input type="number" class="quantity-selector__input" value="1" min="1">
                 <button type="button" class="quantity-selector__btn quantity-selector__btn--plus">+</button>
+                </div>         
+                       
+                <div class="red-btn-wrapper">
+                <button type="submit" class="btn product-btn">
+                    ADD TO CART
+                </button>
                 </div>
-            </div>
+            </form>
+
+            <div id="cart-message" style="margin-top: 10px;"></div>
             </div>
         </div>
         </div>
@@ -167,38 +169,45 @@
 </section>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Quantity selector functionality
+ // Quantity selector
   const minusBtn = document.querySelector('.quantity-selector__btn--minus');
   const plusBtn = document.querySelector('.quantity-selector__btn--plus');
-  const quantityInput = document.querySelector('.quantity-selector__input');
+  const qtyInput = document.querySelector('.quantity-selector__input');
 
-  minusBtn.addEventListener('click', function() {
-    const currentValue = parseInt(quantityInput.value);
-    if (currentValue > 1) {
-      quantityInput.value = currentValue - 1;
-    }
+  minusBtn.addEventListener('click', () => {
+    let qty = parseInt(qtyInput.value);
+    if (qty > 1) qtyInput.value = qty - 1;
   });
 
-  plusBtn.addEventListener('click', function() {
-    const currentValue = parseInt(quantityInput.value);
-    quantityInput.value = currentValue + 1;
+  plusBtn.addEventListener('click', () => {
+    let qty = parseInt(qtyInput.value);
+    qtyInput.value = qty + 1;
   });
 
-  // Purchase type toggle
-  const purchaseRadios = document.querySelectorAll('input[name="purchase-type"]');
-  const frequencySelect = document.querySelector('.frequency-select');
+  // AJAX Add to Cart
+  const form = document.getElementById('product-form');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // prevent full page reload
 
-  purchaseRadios.forEach(radio => {
-    radio.addEventListener('change', function() {
-      if (this.value === 'subscribe') {
-        frequencySelect.style.display = 'block';
-      } else {
-        frequencySelect.style.display = 'none';
-      }
-    });
-  })
-});
+    const variantId = form.querySelector('input[name="id"]').value;
+    const quantity = parseInt(qtyInput.value);
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: variantId,
+        quantity: quantity
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById('cart-message').innerText = `Added ${data.quantity} item(s) to cart!`;
+      console.log('Added to cart:', data);
+      // Optionally update a mini-cart UI here
+    })
+    .catch(error => console.error('Error adding to cart:', error));
+  });
 </script>
 </section>
 

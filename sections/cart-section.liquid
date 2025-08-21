@@ -1,71 +1,91 @@
-
 <section>
-    <div class="cart-page">
-      <div class="container">
-        {% if cart.item_count > 0 %}
-          <header class="cart-header">
-            <h1>Your Cart</h1>
-          </header>
-    
-          <div class="cart-items">
+  <div class="cart-page bde-cart-page">
+    <div class="container">
+      {% if cart.item_count > 0 %}
+        <header class="cart-header bde-cart-header">
+          <h1>Your Cart</h1>
+        </header>
+
+        <form action="/cart/update" method="post" class="cart-items-form bde-cart-items-form">
+          <div class="cart-items bde-cart-items">
             {% for item in cart.items %}
-              <div class="cart-item">
-                <div class="item-image">
+              <div class="cart-item bde-cart-item">
+                <div class="item-image bde-item-image">
                   {% if item.image %}
                     <img src="{{ item.image | img_url: '120x120' }}" alt="{{ item.title }}" loading="lazy">
                   {% else %}
-                    <div class="no-image">No Image</div>
+                    <div class="no-image bde-no-image">No Image</div>
                   {% endif %}
                 </div>
-    
-                <div class="item-details">
-                  <h3 class="item-title">{{ item.product.title }}</h3>
+
+                <div class="item-details bde-item-details">
+                  <h3 class="item-title bde-item-title">{{ item.product.title }}</h3>
                   {% unless item.variant.title == 'Default Title' %}
-                    <p class="item-variant">{{ item.variant.title }}</p>
+                    <p class="item-variant bde-item-variant">{{ item.variant.title }}</p>
                   {% endunless %}
-                  <p class="item-price">{{ item.price | money }}</p>
-                  <p class="item-quantity">Qty: {{ item.quantity }}</p>
+                  <p class="item-price bde-item-price">{{ item.price | money }}</p>
+
+                  <label for="updates_{{ item.key }}" class="bde-item-quantity-label">Qty:</label>
+                  <input
+                    type="number"
+                    id="updates_{{ item.key }}"
+                    name="updates[{{ item.key }}]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    class="bde-item-quantity-input"
+                  >
+                  <p class="bde-quantity-note">Set quantity to 0 to remove item, then hit update cart</p>
                 </div>
-    
-                <div class="item-total">
-                  <p class="line-total">{{ item.line_price | money }}</p>
+
+                <div class="item-total bde-item-total">
+                  <p class="line-total bde-line-total">{{ item.line_price | money }}</p>
                 </div>
               </div>
             {% endfor %}
           </div>
-    
-          <div class="cart-footer">
-            <div class="cart-total">
+
+          <div class="cart-footer bde-cart-footer">
+            <div class="cart-total bde-cart-total">
               <h2>Total: {{ cart.total_price | money }}</h2>
             </div>
-    
-            <div class="cart-actions">
-              <div class="red-btn-wrapper">
-                <button type="button" class="red-btn checkout-btn" onclick="window.location.href='/checkout'">
-                  Proceed to Checkout
+
+            <div class="cart-actions bde-cart-actions">
+              <div class="red-btn-wrapper bde-red-btn-wrapper">
+                <button type="submit" class="blue-btn bde-checkout-btn">
+                  Update Cart
                 </button>
               </div>
-    
-              <div class="green-btn-wrapper">
-                <a href="{{ routes.collections_url }}" class="green-btn continue-shopping">
+
+              <div class="red-btn-wrapper red-btn-wrapper">
+                <a href="{{ '/collections/all' }}" class="green-btn bde-continue-shopping">
                   Continue Shopping
                 </a>
               </div>
+
+              <div class="red-btn-wrapper bde-red-btn-wrapper">
+                <button type="button" class="red-btn bde-proceed-checkout-btn" onclick="window.location.href='/checkout'">
+                  Proceed to Checkout
+                </button>
+              </div>
             </div>
           </div>
-    
-        {% else %}
-          <div class="empty-cart">
-            <h1>Your cart is empty</h1>
-            <p>Looks like you haven't added anything to your cart yet.</p>
-            <div class="red-btn-wrapper">
-              <a href="{{ routes.collections_url }}" class="red-btn">Start Shopping</a>
-            </div>
+        </form>
+
+      {% else %}
+        <div class="empty-cart bde-empty-cart">
+          <h1>{{ section.settings.empty_cart_message }}</h1>
+          <p>Looks like you haven't added anything to your cart yet.</p>
+          <div class="red-btn-wrapper bde-red-btn-wrapper">
+            <a href="{{ routes.collections_url }}" class="red-btn bde-start-shopping-btn">
+              {{ section.settings.continue_shopping_text }}
+            </a>
           </div>
-        {% endif %}
-      </div>
+        </div>
+      {% endif %}
     </div>
+  </div>
 </section>
+
 
 {% schema %}
 {
