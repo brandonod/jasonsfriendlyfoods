@@ -7,11 +7,11 @@
   <div class="best-sellers__container">
     <div class="top-ofsection-text">
       <h4 class="section-preheader">Best Sellers</h4>
-      <h1>“The Best Chocolate I’ve Ever Had”</h1>
+      <h2 class="section-header__bestsellers">“The Best Chocolate I’ve Ever Had”</h2>
       <h4 class="section-preheader">-A Lot Of People</h4>
     </div>
 
-      <div class="shop-page__container">
+      <div class="best-sellers-grid">
         {% if product1 %}
           <div class="product-card" data-categories="{{ product1.product_type | handleize }} {{ product1.tags | join: ' ' }} {{ product1.collections | map: 'handle' | join: ' ' }}">
             {% render 'product-card', product: product1 %}

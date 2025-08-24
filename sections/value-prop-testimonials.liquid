@@ -2,9 +2,11 @@
         <div class="paper-bottom"></div>
         
       <div class="custom-shape-divider-bottom-1754329452">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
+            <svg 
+            data-name="layer-1" viewBox="0 0 1200 264" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M255.5 106.513C148.838 98.8451 0 205.013 0 205.013V254.5C0 260.023 4.47721 264.5 10.0001 264.5H2236.5C2242.02 264.5 2246.5 260.023 2246.5 254.5V137.013C2246.5 137.013 2210.46 98.1816 2180.5 84.5126C2088.66 42.6182 2043.56 177.721 1943 186.513C1791.54 199.755 1736.59 45.2074 1585 33.5126C1389.83 18.4556 1307.21 236.423 1114 205.013C963.532 180.551 933.494 -11.1721 781.5 0.512565C635.92 11.7041 635.47 237.403 489.5 234.013C385.461 231.596 359.3 113.974 255.5 106.513Z" class="shape-fill"/>
             </svg>
+
      </div>
 
   <div class="value-prop-content-wrapper">
@@ -29,15 +31,15 @@
                     {% else %}
                     <img src="{{ 'place-holder.png' | asset_url }}" alt="Author Image">
                     {% endif %}
-                    <p class="h4-poppins grey">{{ block.settings.testimonial_name }}</p>
+                    <p class="body-large grey">{{ block.settings.testimonial_name }}</p>
                 </div>
             </div>
-            {% endfor %}
+            {% endfor %} 
 
             <div class="testimonial last">
                 <h2>See for<br> yourself.</h2>
                 <div class="red-btn-wrapper red-btn-wrapper-white">
-                    <button class="red-btn">Shop All Chocolate</button>
+                    <button class="red-btn">Get Your Snacks</button>
                 </div>
             </div>
             

@@ -1,7 +1,7 @@
 <a href="{{ product.url | escape }}" 
+   class="product-card"
    data-categories="{{ product.product_type | handleize }} {{ product.tags | join: ' ' }} {{ product.collections | map: 'handle' | join: ' ' }}">
 
-  
   <div class="product-card__image">
     {% if product.images.size > 0 %}
       <img 
@@ -10,7 +10,7 @@
         alt="{{ product.title | escape }}" 
         loading="lazy" 
         width="400" 
-        height="250"
+        height="400"
       >
     {% endif %}
 
@@ -21,7 +21,7 @@
         alt="{{ product.title | escape }}" 
         loading="lazy" 
         width="400" 
-        height="250"
+        height="400"
       >
     {% endif %}
   </div>
