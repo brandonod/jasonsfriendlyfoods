@@ -135,18 +135,6 @@ button, .btn, input[type="submit"],
   transform: translate(5px, -10px) scale(0.98);
 }
 
-.red-btn:active {
-  background: #C02642;
-}
-
-.green-btn:active {
-  background: #0B9148;
-}
-
-.orange-btn:active {
-  background: #DC8221;
-}
-
 /* Red Button Specifics */
 .red-btn {
   background: var(--secondary-red);
@@ -171,6 +159,28 @@ button, .btn, input[type="submit"],
 .lavendar-btn {
   background: var(--lavendar-sea-salt-bark); 
 }
+
+.lavendar-btn:active {
+  background: #5F25AA;
+}
+
+.red-btn:active {
+  background: #C02642;
+}
+
+.green-btn:active {
+  background: #0B9148;
+}
+
+.orange-btn:active {
+  background: #DC8221;
+}
+
+.blue-btn:active {
+  background: #2771C6;
+}
+
+
 
 /* Button Wrapper Styles */
 .red-btn-wrapper, .green-btn-wrapper, .orange-btn-wrapper, .red-btn-wrapper-white, .lavendar-btn-wrapper {
@@ -296,6 +306,13 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   font-family: 'poppins', sans-serif;
   color: var(--text-white);
   margin-bottom: 0.5em;
+}
+
+@media screen and (max-width: 768px) {
+  .hero-section {
+    height: 80vh
+  }
+  
 }
 
 .value-carousel {
@@ -625,6 +642,10 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   color: var(--text-white);
 }
 
+.made-to-order-image {
+  position: relative;
+}
+
 .made-to-order-content h2 {
   font-size: var(--h1-sixtyfive);
   color: var(--text-white);
@@ -651,6 +672,7 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   background-color: var(--accent-orange);
   border-radius: 15px;
   transition: all 0.2s ease;
+  position: relative;
 }
 
 .row1 img {
@@ -700,7 +722,16 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   background-color: var(--peppermint-blue);
 }
 
+.yellow-text-bubble {
+  background-color: var(--accent-yellow);
+}
+
 .row1:hover .text-bubble {
+  opacity: 1; /* show on hover */
+  transform: translate(5px, -10px);
+}
+
+.biking-image-wrapper:hover .text-bubble {
   opacity: 1; /* show on hover */
   transform: translate(5px, -10px);
 }
@@ -966,6 +997,7 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   border-radius: 15px;
   margin-bottom: 275px;
   transition: all 0.2s ease;
+  position: relative;
 }
 
 .featured-food-content-image:hover img {
@@ -2164,7 +2196,6 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 
 .faq-answer {
     max-height: 0;
-    overflow: hidden;
     transition: all 0.3s ease;
     background: #f8f9fa;
     border-radius: 25px;
@@ -2852,6 +2883,10 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   color: var(--deep-brown);
 }
 
+.site-header__logo-icon img {
+  width: 100px;
+}
+
 
 .site-header__logo-sun {
   font-size: 1.8rem;
@@ -3462,16 +3497,18 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     width: 100%;
     overflow: hidden;
     line-height: 0;
-    z-index: 1;
+    z-index: 3;
     margin-top: -15px;
+    padding-top: 5px;
 }
 
 .blue-top-divider svg {
     position: relative;
     display: block;
     width: calc(100% + 1.3px);
-    height: 150px;
+    height: 10vh;
     overflow: hidden;
+    z-index: 3;
 }
 
 .about-us-adventure__hero h2 {
@@ -3608,12 +3645,17 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     transform: translate(10px, -10px);
 }
 
+.biking-image-wrapper img:hover {
+  transform: translate(15px, -15px);
+}
+
 
 .biking-image-wrapper {
     padding: 0;
     background-color: var(--peppermint-blue);
     border-radius: 20px;
     transform: translate(10px, -10px);
+    position: relative;
 }
 
 
@@ -3716,6 +3758,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     top: 0;
     right: 0;
     transform: translate(50%, -50%);
+    z-index: 3;
 }
 
 .flavor-text p {
@@ -3878,7 +3921,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  gap: 30px;
+  gap: 10px;
   margin-bottom: 35px;
 }
 
@@ -3895,6 +3938,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   gap: 5px;
   justify-content: flex-start;
   align-items: flex-start;
+  padding-left: 10px;
 }
 
 .events__locations h5 {
@@ -3988,6 +4032,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   align-items: center;
   background-color: var(--accent-yellow);
   border-radius: 1.5rem;
+  position: relative;
 }
 
 .tradeshow__block--image img {
@@ -3995,6 +4040,21 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   object-fit: cover;
   height: 100%;
   border-radius: 16px;
+  transform: translate(5px, -5px);
+  position: relative;
+}
+
+.tradeshow__block--image img:hover {
+  transform: translate(10px, -10px);
+}
+
+.tradeshow__block--image:hover .text-bubble {
+  opacity: 1; /* show on hover */
+  transform: translate(10px, -10px);
+}
+
+.featured-food-content-image:hover .text-bubble {
+  opacity: 1; /* show on hover */
   transform: translate(10px, -10px);
 }
 
@@ -4057,6 +4117,9 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     padding: 120px 20px 100px 20px;
   }
   
+  .events__locations {
+    padding-left: 0;
+  }
   .events__header--text {
     padding: 250px 20px 0 20px;
   }
@@ -4842,5 +4905,16 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   .social-icon svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+
+.site-header__logo-icon img {
+  width: 70px;
+}
+
+  .site-header__container {
+    justify-content: space-between;
   }
 }

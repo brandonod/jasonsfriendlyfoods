@@ -1,15 +1,22 @@
-<section class="newsletter">
-<div class="paper-bottom"></div>
+  <section class="newsletter">
+  <div class="paper-bottom"></div>
   <div class="newsletter-content-wrapper">
     <h3 class="subheadline">10% OFF YOUR FIRST ORDER</h3>
     <h2>Sign Up For Our Newsletter</h2>
     <div class="newsletter-form-wrapper">
-        <form action="/subscribe" method="post" class="newsletter-form">
-          <input type="email" name="email" class="rounded-input" placeholder="Enter your email address" required >
-          <input type="text" name="name" class="rounded-input" placeholder="Enter your first name" required >
-          <div class="red-btn-wrapper" id="newsletter-signup-button">
-                <button type="submit" class="red-btn">Sign Up Now</button>
-            </div>
-        </form>
+      <form method="post" action="/contact#contact_form" id="ContactFooter" accept-charset="UTF-8" class="newsletter-form">
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="utf8" value="✓">
+
+        <input type="email" name="contact[email]" class="rounded-input" placeholder="Enter your email address" required>
+        
+        <input type="text" name="contact[first_name]" class="rounded-input" placeholder="Enter your first name">
+
+        <div class="red-btn-wrapper" id="newsletter-signup-button">
+          <button type="submit" class="red-btn">Sign Up Now</button>
+        </div>
+      </form>
     </div>
   </div>
+</section>
+

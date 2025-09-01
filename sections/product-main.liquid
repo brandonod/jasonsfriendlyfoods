@@ -59,10 +59,10 @@
             <!-- Product Info Section -->
         <div class="product__info">
             <div class="product__header">
-                {% if product.tags.size > 0 %}
-                    <h2 class="product__subtitle">
-                        {{ product.tags.first }}
-                    </h2>
+                {% if product.type != blank %}
+                <h2 class="product__subtitle">
+                    {{ product.type }}
+                </h2>
                 {% endif %}
                 <h1 class="product__title">{{ product.title | default: 'Lavender Sea Salt Chocolate Bark' }}</h1>
             </div>
