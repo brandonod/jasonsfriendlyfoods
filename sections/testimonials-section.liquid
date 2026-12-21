@@ -1,0 +1,14 @@
+<style>
+  .product-section {
+    --product-bg: {{ product.metafields.custom.section_background_color.value | default: "#ffffff" }};
+    --product-color: {{ product.metafields.custom.accent_color.value | default: "#000000" }};
+    --ingredients-bg: {{ product.metafields.custom.ingredients_background_color.value | default: "#4C1E0F" }};
+    --ingredients-icon-color: {{ product.metafields.custom.ingredients_icon_color.value | default: "#FFFFFF" }};
+  }
+</style>
+<section class="testimonials">
+    <div class="testimonials__container container">
+        <h2 <span style="color: {{ product.metafields.custom.section_background_color.value | default: '#121212' }};"Happy</span><br>
+            {{ product.title }} Fans</h2>>
+    </div>
+</section>

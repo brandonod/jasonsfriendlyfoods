@@ -1,62 +1,61 @@
 <section>
-  <div class="cart-page bde-cart-page">
+  <div class="bde-cart-page">
     <div class="container">
       {% if cart.item_count > 0 %}
-        <header class="cart-header bde-cart-header">
+        <header class="bde-cart-header">
           <h1>Your Cart</h1>
         </header>
 
-        <form action="/cart/update" method="post" class="cart-items-form bde-cart-items-form">
-          <div class="cart-items bde-cart-items">
+        <div class="bde-cart-items-container">
+          <div class="bde-cart-items" id="cart-items">
             {% for item in cart.items %}
-              <div class="cart-item bde-cart-item">
-                <div class="item-image bde-item-image">
+              <div class="bde-cart-item" data-key="{{ item.key }}">
+                <div class="bde-item-image">
                   {% if item.image %}
                     <img src="{{ item.image | img_url: '120x120' }}" alt="{{ item.title }}" loading="lazy">
                   {% else %}
-                    <div class="no-image bde-no-image">No Image</div>
+                    <div class="bde-no-image">No Image</div>
                   {% endif %}
                 </div>
 
-                <div class="item-details bde-item-details">
-                  <h3 class="item-title bde-item-title">{{ item.product.title }}</h3>
+                <div class="bde-item-details">
+                  <h3 class="bde-item-title">{{ item.product.title }}</h3>
                   {% unless item.variant.title == 'Default Title' %}
-                    <p class="item-variant bde-item-variant">{{ item.variant.title }}</p>
+                    <p class="bde-item-variant">{{ item.variant.title }}</p>
                   {% endunless %}
-                  <p class="item-price bde-item-price">{{ item.price | money }}</p>
+                  <p class="bde-item-price">{{ item.price | money }}</p>
 
-                  <label for="updates_{{ item.key }}" class="bde-item-quantity-label">Qty:</label>
-                  <input
-                    type="number"
-                    id="updates_{{ item.key }}"
-                    name="updates[{{ item.key }}]"
-                    value="{{ item.quantity }}"
-                    min="0"
-                    class="bde-item-quantity-input"
-                  >
-                  <p class="bde-quantity-note">Set quantity to 0 to remove item, then hit update cart</p>
+                  <div class="bde-quantity-controls">
+                    <button type="button" class="bde-quantity-btn bde-quantity-decrease" data-key="{{ item.key }}">−</button>
+                    <input
+                      type="number"
+                      class="bde-item-quantity-input"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      max="99"
+                      data-key="{{ item.key }}"
+                      data-original-quantity="{{ item.quantity }}"
+                    >
+                    <button type="button" class="bde-quantity-btn bde-quantity-increase" data-key="{{ item.key }}">+</button>
+                  </div>
+                  
+                  <button type="button" class="bde-remove-item" data-key="{{ item.key }}">Remove</button>
                 </div>
 
-                <div class="item-total bde-item-total">
-                  <p class="line-total bde-line-total">{{ item.line_price | money }}</p>
+                <div class="bde-item-total">
+                  <p class="bde-line-total" data-key="{{ item.key }}">{{ item.line_price | money }}</p>
                 </div>
               </div>
             {% endfor %}
           </div>
 
-          <div class="cart-footer bde-cart-footer">
-            <div class="cart-total bde-cart-total">
-              <h2>Total: {{ cart.total_price | money }}</h2>
+          <div class="bde-cart-footer">
+            <div class="bde-cart-total">
+              <h2 id="cart-total">Total: {{ cart.total_price | money }}</h2>
             </div>
 
-            <div class="cart-actions bde-cart-actions">
+            <div class="bde-cart-actions">
               <div class="red-btn-wrapper bde-red-btn-wrapper">
-                <button type="submit" class="blue-btn bde-checkout-btn">
-                  Update Cart
-                </button>
-              </div>
-
-              <div class="red-btn-wrapper red-btn-wrapper">
                 <a href="{{ '/collections/all' }}" class="green-btn bde-continue-shopping">
                   Continue Shopping
                 </a>
@@ -69,10 +68,16 @@
               </div>
             </div>
           </div>
-        </form>
+        </div>
+
+        <!-- Loading overlay -->
+        <div class="bde-cart-loading" id="cart-loading" style="display: none;">
+          <div class="bde-loading-spinner"></div>
+          <p>Updating cart...</p>
+        </div>
 
       {% else %}
-        <div class="empty-cart bde-empty-cart">
+        <div class="bde-empty-cart">
           <h1>{{ section.settings.empty_cart_message }}</h1>
           <p>Looks like you haven't added anything to your cart yet.</p>
           <div class="red-btn-wrapper bde-red-btn-wrapper">
@@ -86,6 +91,216 @@
   </div>
 </section>
 
+<script>
+class AutoCart {
+  constructor() {
+    this.updateTimeout = null;
+    this.isUpdating = false;
+    this.init();
+  }
+
+  init() {
+    this.bindEvents();
+  }
+
+  bindEvents() {
+    const cartContainer = document.getElementById('cart-items');
+    if (!cartContainer) return;
+
+    // Handle quantity input changes with debouncing
+    cartContainer.addEventListener('input', (e) => {
+      if (e.target.classList.contains('bde-item-quantity-input')) {
+        this.handleQuantityChange(e.target);
+      }
+    });
+
+    // Handle quantity buttons
+    cartContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('bde-quantity-decrease')) {
+        this.decreaseQuantity(e.target.dataset.key);
+      } else if (e.target.classList.contains('bde-quantity-increase')) {
+        this.increaseQuantity(e.target.dataset.key);
+      } else if (e.target.classList.contains('bde-remove-item')) {
+        this.removeItem(e.target.dataset.key);
+      }
+    });
+  }
+
+  handleQuantityChange(input) {
+    const key = input.dataset.key;
+    const newQuantity = parseInt(input.value) || 0;
+    
+    // Clear existing timeout
+    if (this.updateTimeout) {
+      clearTimeout(this.updateTimeout);
+    }
+
+    // Set new timeout for debounced update
+    this.updateTimeout = setTimeout(() => {
+      this.updateCartItem(key, newQuantity);
+    }, 500); // 500ms delay
+  }
+
+  decreaseQuantity(key) {
+    const input = document.querySelector(`input[data-key="${key}"]`);
+    const currentQuantity = parseInt(input.value) || 0;
+    const newQuantity = Math.max(0, currentQuantity - 1);
+    
+    input.value = newQuantity;
+    this.updateCartItem(key, newQuantity);
+  }
+
+  increaseQuantity(key) {
+    const input = document.querySelector(`input[data-key="${key}"]`);
+    const currentQuantity = parseInt(input.value) || 0;
+    const newQuantity = Math.min(99, currentQuantity + 1);
+    
+    input.value = newQuantity;
+    this.updateCartItem(key, newQuantity);
+  }
+
+  removeItem(key) {
+    this.updateCartItem(key, 0);
+  }
+
+  async updateCartItem(key, quantity) {
+    if (this.isUpdating) return;
+    
+    this.isUpdating = true;
+    this.showLoading();
+
+    try {
+      const response = await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          updates: {
+            [key]: quantity
+          }
+        })
+      });
+
+      if (response.ok) {
+        const cart = await response.json();
+        this.updateCartDisplay(cart);
+      } else {
+        this.showError('Failed to update cart. Please try again.');
+      }
+    } catch (error) {
+      console.error('Cart update error:', error);
+      this.showError('Network error. Please check your connection.');
+    } finally {
+      this.isUpdating = false;
+      this.hideLoading();
+    }
+  }
+
+  updateCartDisplay(cart) {
+    // Update cart total
+    const totalElement = document.getElementById('cart-total');
+    if (totalElement && cart.total_price !== undefined) {
+      totalElement.textContent = `Total: ${this.formatMoney(cart.total_price)}`;
+    }
+
+    // Update individual items
+    cart.items.forEach(item => {
+      this.updateItemDisplay(item);
+    });
+
+    // Remove items with quantity 0
+    cart.items.forEach(item => {
+      if (item.quantity === 0) {
+        this.removeItemFromDOM(item.key);
+      }
+    });
+
+    // Check if cart is now empty
+    if (cart.item_count === 0) {
+      this.showEmptyCart();
+    }
+  }
+
+  updateItemDisplay(item) {
+    const itemElement = document.querySelector(`[data-key="${item.key}"]`);
+    if (!itemElement) return;
+
+    // Update quantity input
+    const quantityInput = itemElement.querySelector('.bde-item-quantity-input');
+    if (quantityInput) {
+      quantityInput.value = item.quantity;
+    }
+
+    // Update line total
+    const lineTotalElement = itemElement.querySelector('.bde-line-total');
+    if (lineTotalElement) {
+      lineTotalElement.textContent = this.formatMoney(item.line_price);
+    }
+  }
+
+  removeItemFromDOM(key) {
+    const itemElement = document.querySelector(`[data-key="${key}"]`);
+    if (itemElement) {
+      itemElement.style.opacity = '0';
+      itemElement.style.transform = 'translateX(-100%)';
+      setTimeout(() => {
+        itemElement.remove();
+      }, 300);
+    }
+  }
+
+  showEmptyCart() {
+    setTimeout(() => {
+      window.location.reload(); // Reload to show empty cart template
+    }, 500);
+  }
+
+  showLoading() {
+    const loadingElement = document.getElementById('cart-loading');
+    if (loadingElement) {
+      loadingElement.style.display = 'flex';
+    }
+  }
+
+  hideLoading() {
+    const loadingElement = document.getElementById('cart-loading');
+    if (loadingElement) {
+      loadingElement.style.display = 'none';
+    }
+  }
+
+  showError(message) {
+    // Create a temporary error message
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'bde-cart-error';
+    errorDiv.textContent = message;
+    
+    const container = document.querySelector('.bde-cart-page .container');
+    if (container) {
+      container.insertBefore(errorDiv, container.firstChild);
+      
+      // Remove error after 5 seconds
+      setTimeout(() => {
+        errorDiv.remove();
+      }, 5000);
+    }
+  }
+
+  formatMoney(cents) {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    }).format(cents / 100);
+  }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+  new AutoCart();
+});
+</script>
 
 {% schema %}
 {

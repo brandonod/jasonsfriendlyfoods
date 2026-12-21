@@ -1,1 +1,779 @@
-{"current":"Dawn","presets":{"Dawn":{"logo_width":90,"color_schemes":{"scheme-1":{"settings":{"background":"#FFFFFF","background_gradient":"","text":"#121212","button":"#121212","button_label":"#FFFFFF","secondary_button_label":"#121212","shadow":"#121212"}},"scheme-2":{"settings":{"background":"#F3F3F3","background_gradient":"","text":"#121212","button":"#121212","button_label":"#F3F3F3","secondary_button_label":"#121212","shadow":"#121212"}},"scheme-3":{"settings":{"background":"#242833","background_gradient":"","text":"#FFFFFF","button":"#FFFFFF","button_label":"#000000","secondary_button_label":"#FFFFFF","shadow":"#121212"}},"scheme-4":{"settings":{"background":"#121212","background_gradient":"","text":"#FFFFFF","button":"#FFFFFF","button_label":"#121212","secondary_button_label":"#FFFFFF","shadow":"#121212"}},"scheme-5":{"settings":{"background":"#334FB4","background_gradient":"","text":"#FFFFFF","button":"#FFFFFF","button_label":"#334FB4","secondary_button_label":"#FFFFFF","shadow":"#121212"}}},"type_header_font":"assistant_n4","heading_scale":100,"type_body_font":"assistant_n4","body_scale":100,"page_width":1200,"spacing_sections":0,"spacing_grid_horizontal":8,"spacing_grid_vertical":8,"animations_reveal_on_scroll":true,"animations_hover_elements":"none","buttons_border_thickness":1,"buttons_border_opacity":100,"buttons_radius":0,"buttons_shadow_opacity":0,"buttons_shadow_horizontal_offset":0,"buttons_shadow_vertical_offset":4,"buttons_shadow_blur":5,"variant_pills_border_thickness":1,"variant_pills_border_opacity":55,"variant_pills_radius":40,"variant_pills_shadow_opacity":0,"variant_pills_shadow_horizontal_offset":0,"variant_pills_shadow_vertical_offset":4,"variant_pills_shadow_blur":5,"inputs_border_thickness":1,"inputs_border_opacity":55,"inputs_radius":0,"inputs_shadow_opacity":0,"inputs_shadow_horizontal_offset":0,"inputs_shadow_vertical_offset":4,"inputs_shadow_blur":5,"card_style":"standard","card_image_padding":0,"card_text_alignment":"left","card_color_scheme":"scheme-2","card_border_thickness":0,"card_border_opacity":10,"card_corner_radius":0,"card_shadow_opacity":0,"card_shadow_horizontal_offset":0,"card_shadow_vertical_offset":4,"card_shadow_blur":5,"collection_card_style":"standard","collection_card_image_padding":0,"collection_card_text_alignment":"left","collection_card_color_scheme":"scheme-2","collection_card_border_thickness":0,"collection_card_border_opacity":10,"collection_card_corner_radius":0,"collection_card_shadow_opacity":0,"collection_card_shadow_horizontal_offset":0,"collection_card_shadow_vertical_offset":4,"collection_card_shadow_blur":5,"blog_card_style":"standard","blog_card_image_padding":0,"blog_card_text_alignment":"left","blog_card_color_scheme":"scheme-2","blog_card_border_thickness":0,"blog_card_border_opacity":10,"blog_card_corner_radius":0,"blog_card_shadow_opacity":0,"blog_card_shadow_horizontal_offset":0,"blog_card_shadow_vertical_offset":4,"blog_card_shadow_blur":5,"text_boxes_border_thickness":0,"text_boxes_border_opacity":10,"text_boxes_radius":0,"text_boxes_shadow_opacity":0,"text_boxes_shadow_horizontal_offset":0,"text_boxes_shadow_vertical_offset":4,"text_boxes_shadow_blur":5,"media_border_thickness":1,"media_border_opacity":5,"media_radius":0,"media_shadow_opacity":0,"media_shadow_horizontal_offset":0,"media_shadow_vertical_offset":4,"media_shadow_blur":5,"popup_border_thickness":1,"popup_border_opacity":10,"popup_corner_radius":0,"popup_shadow_opacity":5,"popup_shadow_horizontal_offset":0,"popup_shadow_vertical_offset":4,"popup_shadow_blur":5,"drawer_border_thickness":1,"drawer_border_opacity":10,"drawer_shadow_opacity":0,"drawer_shadow_horizontal_offset":0,"drawer_shadow_vertical_offset":4,"drawer_shadow_blur":5,"badge_position":"bottom left","badge_corner_radius":40,"sale_badge_color_scheme":"scheme-4","sold_out_badge_color_scheme":"scheme-3","brand_headline":"","brand_description":"<p><\/p>","brand_image_width":100,"social_twitter_link":"","social_facebook_link":"","social_pinterest_link":"","social_instagram_link":"","social_tiktok_link":"","social_tumblr_link":"","social_snapchat_link":"","social_youtube_link":"","social_vimeo_link":"","predictive_search_enabled":true,"predictive_search_show_vendor":false,"predictive_search_show_price":false,"currency_code_enabled":true,"cart_type":"notification","show_vendor":false,"show_cart_note":false,"cart_drawer_collection":"","cart_color_scheme":"scheme-1","sections":{"main-password-header":{"type":"main-password-header","settings":{"color_scheme":"scheme-1"}},"main-password-footer":{"type":"main-password-footer","settings":{"color_scheme":"scheme-1"}}}}}}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "logo_width": 90,
+    "favicon": "shopify://shop_images/jff-logo-nobottomtext.png",
+    "type_header_font": "assistant_n4",
+    "heading_scale": 100,
+    "type_body_font": "assistant_n4",
+    "body_scale": 100,
+    "page_width": 1200,
+    "spacing_sections": 0,
+    "spacing_grid_horizontal": 8,
+    "spacing_grid_vertical": 8,
+    "animations_reveal_on_scroll": true,
+    "animations_hover_elements": "none",
+    "buttons_border_thickness": 1,
+    "buttons_border_opacity": 100,
+    "buttons_radius": 0,
+    "buttons_shadow_opacity": 0,
+    "buttons_shadow_horizontal_offset": 0,
+    "buttons_shadow_vertical_offset": 4,
+    "buttons_shadow_blur": 5,
+    "variant_pills_border_thickness": 1,
+    "variant_pills_border_opacity": 55,
+    "variant_pills_radius": 40,
+    "variant_pills_shadow_opacity": 0,
+    "variant_pills_shadow_horizontal_offset": 0,
+    "variant_pills_shadow_vertical_offset": 4,
+    "variant_pills_shadow_blur": 5,
+    "inputs_border_thickness": 1,
+    "inputs_border_opacity": 55,
+    "inputs_radius": 0,
+    "inputs_shadow_opacity": 0,
+    "inputs_shadow_horizontal_offset": 0,
+    "inputs_shadow_vertical_offset": 4,
+    "inputs_shadow_blur": 5,
+    "card_style": "standard",
+    "card_image_padding": 0,
+    "card_text_alignment": "left",
+    "card_color_scheme": "scheme-2",
+    "card_border_thickness": 0,
+    "card_border_opacity": 10,
+    "card_corner_radius": 0,
+    "card_shadow_opacity": 0,
+    "card_shadow_horizontal_offset": 0,
+    "card_shadow_vertical_offset": 4,
+    "card_shadow_blur": 5,
+    "collection_card_style": "standard",
+    "collection_card_image_padding": 0,
+    "collection_card_text_alignment": "left",
+    "collection_card_color_scheme": "scheme-2",
+    "collection_card_border_thickness": 0,
+    "collection_card_border_opacity": 10,
+    "collection_card_corner_radius": 0,
+    "collection_card_shadow_opacity": 0,
+    "collection_card_shadow_horizontal_offset": 0,
+    "collection_card_shadow_vertical_offset": 4,
+    "collection_card_shadow_blur": 5,
+    "blog_card_style": "standard",
+    "blog_card_image_padding": 0,
+    "blog_card_text_alignment": "left",
+    "blog_card_color_scheme": "scheme-2",
+    "blog_card_border_thickness": 0,
+    "blog_card_border_opacity": 10,
+    "blog_card_corner_radius": 0,
+    "blog_card_shadow_opacity": 0,
+    "blog_card_shadow_horizontal_offset": 0,
+    "blog_card_shadow_vertical_offset": 4,
+    "blog_card_shadow_blur": 5,
+    "text_boxes_border_thickness": 0,
+    "text_boxes_border_opacity": 10,
+    "text_boxes_radius": 0,
+    "text_boxes_shadow_opacity": 0,
+    "text_boxes_shadow_horizontal_offset": 0,
+    "text_boxes_shadow_vertical_offset": 4,
+    "text_boxes_shadow_blur": 5,
+    "media_border_thickness": 1,
+    "media_border_opacity": 5,
+    "media_radius": 0,
+    "media_shadow_opacity": 0,
+    "media_shadow_horizontal_offset": 0,
+    "media_shadow_vertical_offset": 4,
+    "media_shadow_blur": 5,
+    "popup_border_thickness": 1,
+    "popup_border_opacity": 10,
+    "popup_corner_radius": 0,
+    "popup_shadow_opacity": 5,
+    "popup_shadow_horizontal_offset": 0,
+    "popup_shadow_vertical_offset": 4,
+    "popup_shadow_blur": 5,
+    "drawer_border_thickness": 1,
+    "drawer_border_opacity": 10,
+    "drawer_shadow_opacity": 0,
+    "drawer_shadow_horizontal_offset": 0,
+    "drawer_shadow_vertical_offset": 4,
+    "drawer_shadow_blur": 5,
+    "badge_position": "bottom left",
+    "badge_corner_radius": 40,
+    "sale_badge_color_scheme": "scheme-4",
+    "sold_out_badge_color_scheme": "scheme-3",
+    "brand_headline": "",
+    "brand_description": "<p></p>",
+    "brand_image_width": 100,
+    "social_facebook_link": "",
+    "social_instagram_link": "",
+    "social_youtube_link": "",
+    "social_tiktok_link": "",
+    "social_twitter_link": "",
+    "social_snapchat_link": "",
+    "social_pinterest_link": "",
+    "social_tumblr_link": "",
+    "social_vimeo_link": "",
+    "predictive_search_enabled": true,
+    "predictive_search_show_vendor": false,
+    "predictive_search_show_price": false,
+    "currency_code_enabled": true,
+    "cart_type": "notification",
+    "show_vendor": false,
+    "show_cart_note": false,
+    "cart_drawer_collection": "",
+    "cart_color_scheme": "scheme-1",
+    "about_us_video": "shopify://files/videos/JFF-Get to Know(compressed).mp4",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "hero": {
+        "type": "hero",
+        "settings": {
+          "hero_video": "",
+          "subheadline": "Where Delicious Meets Healthy",
+          "headline": "Chocolate snacks made with friendly ingredients",
+          "button": "SHOP ALL FRIENDLY FOODS",
+          "button_link": "shopify://collections/all"
+        }
+      },
+      "value-carousel": {
+        "type": "value-carousel",
+        "settings": {}
+      },
+      "best-sellers": {
+        "type": "best-sellers",
+        "settings": {
+          "shop_button_text": "Shop All Chocolate",
+          "shop_button_link": "shopify://collections/all"
+        }
+      },
+      "made-to-order": {
+        "type": "made-to-order",
+        "settings": {}
+      },
+      "value-prop-testimonials": {
+        "type": "value-prop-testimonials",
+        "blocks": {
+          "testimonial_aRztya": {
+            "type": "testimonial",
+            "settings": {
+              "testimonial_image": "shopify://shop_images/fd-sb-2.jpg",
+              "testimonial_name": "CHARLEE JADE",
+              "testimonial_text": "Has such a clean taste, not heavy. Tastes like real chocolate."
+            }
+          },
+          "testimonial_RXNrmp": {
+            "type": "testimonial",
+            "settings": {
+              "testimonial_image": "shopify://shop_images/jasononbike.png",
+              "testimonial_name": "MY BIKING FRIEND",
+              "testimonial_text": "My friend Karen has sent me a couple packages of this, \"to die for\" chocolate barks. I love the hint of salt,  and it's truly \"to die for\". I can truly say its to die for and a gourmet delight"
+            }
+          },
+          "testimonial_KUfyde": {
+            "type": "testimonial",
+            "settings": {
+              "testimonial_image": "shopify://shop_images/fd-sb-3.jpg",
+              "testimonial_name": "Emily Stone",
+              "testimonial_text": "I keep trying to make do with other chocolates since I have to order Jason’s online but honestly…I’m never quite satisfied. Darn you! Spoiled for life!"
+            }
+          }
+        },
+        "block_order": [
+          "testimonial_aRztya",
+          "testimonial_RXNrmp",
+          "testimonial_KUfyde"
+        ],
+        "settings": {}
+      },
+      "featured-food": {
+        "type": "featured-food",
+        "settings": {
+          "subtitle": "LATEST FRIENDLY FOOD",
+          "main_title": "Freeze Dried Organic Strawberries Drizzled in Delicious Chocolate",
+          "button_text": "Shop Now",
+          "button_link": "shopify://products/drizzled-freeze-dried-strawberries",
+          "bubble_text": "Yummy!",
+          "image_alt_text": "Made to Order Chocolate Bark and Snacks",
+          "background_color": "#e8274a",
+          "wave_color": "#e8274a"
+        }
+      },
+      "oregon-festival": {
+        "type": "oregon-festival",
+        "settings": {}
+      },
+      "four-value-prop": {
+        "type": "four-value-prop",
+        "settings": {}
+      },
+      "childhood": {
+        "type": "childhood",
+        "settings": {}
+      },
+      "newsletter": {
+        "type": "newsletter",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      },
+      "shop-page-hero": {
+        "type": "shop-page-hero",
+        "settings": {}
+      },
+      "shop-page-product-grid": {
+        "type": "shop-page-product-grid",
+        "settings": {}
+      },
+      "value-props-four-strawberry-background": {
+        "type": "value-props-four-strawberry-background",
+        "settings": {}
+      },
+      "value-prop-testimonials-divider-bottom": {
+        "type": "value-prop-testimonials-divider-bottom",
+        "blocks": {
+          "testimonial_hBfRU6": {
+            "type": "testimonial",
+            "settings": {
+              "testimonial_image": "shopify://shop_images/fd-sb-2.jpg",
+              "testimonial_name": "Charlee Jade",
+              "testimonial_text": "Has such a clean taste, not heavy. Tastes like real chocolate."
+            }
+          },
+          "testimonial_UQnmNi": {
+            "type": "testimonial",
+            "settings": {
+              "testimonial_image": "shopify://shop_images/Jason-Friendly-Foods7108.jpg",
+              "testimonial_name": "Kelsier Adam",
+              "testimonial_text": "The best chocolate Ive had in my life"
+            }
+          },
+          "testimonial_izPgMC": {
+            "type": "testimonial",
+            "settings": {
+              "testimonial_image": "shopify://shop_images/fd-sb-3.jpg",
+              "testimonial_name": "JENNA",
+              "testimonial_text": "Almost one bag gone... it's soooo goood."
+            }
+          }
+        },
+        "block_order": [
+          "testimonial_hBfRU6",
+          "testimonial_UQnmNi",
+          "testimonial_izPgMC"
+        ],
+        "settings": {}
+      },
+      "jason-face": {
+        "type": "jason-face",
+        "settings": {}
+      },
+      "product-main": {
+        "type": "product-main",
+        "settings": {}
+      },
+      "ingredients": {
+        "type": "ingredients",
+        "settings": {}
+      },
+      "product-testimonial": {
+        "type": "product-testimonial",
+        "settings": {}
+      },
+      "testimonials": {
+        "type": "testimonials",
+        "settings": {}
+      },
+      "us-vs-them": {
+        "type": "us-vs-them",
+        "settings": {}
+      },
+      "faq": {
+        "type": "faq",
+        "blocks": {
+          "faq_yVVrFM": {
+            "type": "faq",
+            "settings": {
+              "question": "How long will it take for my order to arrive?",
+              "answer": "We make all our chocolate in small batches, so it may take up to 5 days for your order to ship.  Once shipped, it may take anywhere from 5-10 days for your order to arrive depending upon what part of the country you live in."
+            }
+          },
+          "faq_ztkyzQ": {
+            "type": "faq",
+            "settings": {
+              "question": "What percentage of cacao is in your chocolate?",
+              "answer": "Our semi-sweet chocolate is 60%, this includes our salted caramel, peppermint, and lavender sea salt flavors.  Our extra dark chocolate is 70%, this includes our raspberry and orange flavors."
+            }
+          },
+          "faq_Fbh3d4": {
+            "type": "faq",
+            "settings": {
+              "question": "How is it dairy and soy free?",
+              "answer": "At JFF we use high quality chocolate without fillers including dairy and soy. The ingredients for our chocolate are: evaporated cane juice, chocolate liquor, and cocoa butter. And no the chocolate liquor does not have alcohol content."
+            }
+          },
+          "faq_fp6xqy": {
+            "type": "faq",
+            "settings": {
+              "question": "What is your return policy?",
+              "answer": "If you are not satisfied with your order, send us an email at jasonfriendlyfoods@gmail.com and we will make it right."
+            }
+          },
+          "faq_bfLLYq": {
+            "type": "faq",
+            "settings": {
+              "question": "Are your products nut-free?",
+              "answer": "Yes, our products are completely free-from nuts.  No peanuts or tree nuts are ever used."
+            }
+          }
+        },
+        "block_order": [
+          "faq_yVVrFM",
+          "faq_ztkyzQ",
+          "faq_Fbh3d4",
+          "faq_fp6xqy",
+          "faq_bfLLYq"
+        ],
+        "settings": {
+          "heading": "Frequently Asked Questions",
+          "subheading": "Click on any question to reveal the answer"
+        }
+      },
+      "about-us-hero": {
+        "type": "about-us-hero",
+        "settings": {
+          "subheading": "Our Story",
+          "heading": "Made to Order Snacks With Friendly Ingredients"
+        }
+      },
+      "about-us-video": {
+        "type": "about-us-video",
+        "settings": {
+          "founder_subheading": "FROM OUR FOUNDER",
+          "founder_heading": "Founded on Jason’s Childhood Love of Wholesome Ingredients, Snacks & Adventure",
+          "video_autoplay": false,
+          "video_muted": false,
+          "video_loop": false,
+          "hide_play_button": false,
+          "play_button_text": "Play Video",
+          "video_fallback_text": "Your browser does not support the video tag."
+        }
+      },
+      "about-us-values": {
+        "type": "about-us-values",
+        "blocks": {
+          "value_fGXf8J": {
+            "type": "value",
+            "settings": {
+              "title": "Uncompromising Quality",
+              "description": "If it’s not the best, it’s not invited to the chocolate party."
+            }
+          },
+          "value_8CBAyr": {
+            "type": "value",
+            "settings": {
+              "title": "INCLUSIVE ENJOYMENT",
+              "description": "Chocolate for everyone — no gluten, dairy, soy, Fillers, preservatives..."
+            }
+          },
+          "value_37nYKy": {
+            "type": "value",
+            "settings": {
+              "title": "LOCAL & SMALL BIZ  SUPPORT",
+              "description": "We’d rather shop at Bob’s Raspberry Farm than Big Box Berry Mart."
+            }
+          },
+          "cta_BQBJkx": {
+            "type": "cta",
+            "settings": {
+              "cta_heading": "See for yourself.",
+              "cta_label": "GET YOUR SNACKS",
+              "cta_link": "shopify://collections/all"
+            }
+          }
+        },
+        "block_order": [
+          "value_fGXf8J",
+          "value_8CBAyr",
+          "value_37nYKy",
+          "cta_BQBJkx"
+        ],
+        "settings": {
+          "heading": "What We Care About",
+          "heading_highlight": "... A Lot"
+        }
+      },
+      "about-us-story": {
+        "type": "about-us-story",
+        "settings": {
+          "subheading": "MY LATEST ADVENTURE",
+          "heading": "JULY 2025",
+          "description": "I’m biking through Salmon River area! If you can catch up to me, I might (probably) tell you my next friendly idea.",
+          "image_alt": "Adventure Image"
+        }
+      },
+      "four-value-prop-no-divider": {
+        "type": "four-value-prop-no-divider",
+        "settings": {}
+      },
+      "newsletter-no-paperbg": {
+        "type": "newsletter-no-paperbg",
+        "settings": {}
+      },
+      "events-hero": {
+        "type": "events-hero",
+        "settings": {}
+      },
+      "events-content": {
+        "type": "events-content",
+        "blocks": {
+          "city_UTYQGA": {
+            "type": "city",
+            "settings": {
+              "city_name": "Etna, CA",
+              "address_1": "Etna Creek Outfitters",
+              "link_1": "https://share.google/8BjsTcs5Owp4VJnlQ",
+              "address_2": "",
+              "link_2": "",
+              "address_3": "",
+              "link_3": "",
+              "address_4": "",
+              "link_4": "",
+              "address_5": "",
+              "link_5": ""
+            }
+          },
+          "city_748Lqq": {
+            "type": "city",
+            "settings": {
+              "city_name": "Yreka, Ca",
+              "address_1": "Nature’s Kitchen",
+              "link_1": "https://share.google/l3wHSPKuIOq582QyD",
+              "address_2": "Fairchild Medical Center Gift Shop",
+              "link_2": "https://share.google/rNU3PDkFxHKT4QTE9",
+              "address_3": "Zephyr Books & Coffee",
+              "link_3": "https://share.google/192js1NvChOur46BO",
+              "address_4": "",
+              "link_4": "",
+              "address_5": "",
+              "link_5": ""
+            }
+          },
+          "city_49Bqnb": {
+            "type": "city",
+            "settings": {
+              "city_name": "Mt. Shasta, CA",
+              "address_1": "Berryvale Grocery",
+              "link_1": "https://share.google/LOWMZtXF3byU6PFLA",
+              "address_2": "",
+              "link_2": "",
+              "address_3": "",
+              "link_3": "",
+              "address_4": "",
+              "link_4": "",
+              "address_5": "",
+              "link_5": ""
+            }
+          }
+        },
+        "block_order": [
+          "city_UTYQGA",
+          "city_748Lqq",
+          "city_49Bqnb"
+        ],
+        "settings": {
+          "subheading": "FIND IN NORTHERN CALIFORNIA STORES",
+          "heading": "Our Current Locations",
+          "cta_text": "Looking to place our products in your store?",
+          "cta_button": "Contact Us",
+          "cta_link": ""
+        }
+      },
+      "events-new": {
+        "type": "events-new",
+        "settings": {
+          "heading": "Want to say hello? <br>Meet us at our next trade show",
+          "image": "shopify://shop_images/jason-tradeshow-friend.png",
+          "date": "Coming Soon",
+          "title": "We'll Be Back For The Holidays",
+          "location": "Coming Soon",
+          "description": "We’re currently in our off season for events, but will be back soon for the holidays. We’ll see you soon!"
+        }
+      },
+      "value-props-straweberry-bottom-divider": {
+        "type": "value-props-straweberry-bottom-divider",
+        "settings": {}
+      },
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "announcement_text": "Free shipping on orders over $40!",
+          "announcement_link": "",
+          "background_color": "#4c1e0f",
+          "text_color": "#ffffff"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "1768834845299682660": {
+        "type": "shopify://apps/subscriptions/blocks/app-embed-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+        "disabled": false,
+        "settings": {
+          "color_text_title": "#000000",
+          "color_text_body": "#000000",
+          "dividers_color": "#000000",
+          "bacgkround_color": "#fbfdf1",
+          "border_thickness": 2,
+          "border_radius": 25,
+          "subscription_policy_url": ""
+        }
+      }
+    },
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "text": "#121212",
+          "button": "#121212",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#121212",
+          "shadow": "#121212"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#f3f3f3",
+          "background_gradient": "",
+          "text": "#121212",
+          "button": "#121212",
+          "button_label": "#f3f3f3",
+          "secondary_button_label": "#121212",
+          "shadow": "#121212"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#242833",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#000000",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#121212"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#121212",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#121212",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#121212"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#334fb4",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#334fb4",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#121212"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Dawn": {
+      "logo_width": 90,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#121212",
+            "button": "#121212",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#121212",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F3F3F3",
+            "background_gradient": "",
+            "text": "#121212",
+            "button": "#121212",
+            "button_label": "#F3F3F3",
+            "secondary_button_label": "#121212",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#242833",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#000000",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#121212",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#121212",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#121212"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#334FB4",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#334FB4",
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#121212"
+          }
+        }
+      },
+      "type_header_font": "assistant_n4",
+      "heading_scale": 100,
+      "type_body_font": "assistant_n4",
+      "body_scale": 100,
+      "page_width": 1200,
+      "spacing_sections": 0,
+      "spacing_grid_horizontal": 8,
+      "spacing_grid_vertical": 8,
+      "animations_reveal_on_scroll": true,
+      "animations_hover_elements": "none",
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 0,
+      "buttons_shadow_opacity": 0,
+      "buttons_shadow_horizontal_offset": 0,
+      "buttons_shadow_vertical_offset": 4,
+      "buttons_shadow_blur": 5,
+      "variant_pills_border_thickness": 1,
+      "variant_pills_border_opacity": 55,
+      "variant_pills_radius": 40,
+      "variant_pills_shadow_opacity": 0,
+      "variant_pills_shadow_horizontal_offset": 0,
+      "variant_pills_shadow_vertical_offset": 4,
+      "variant_pills_shadow_blur": 5,
+      "inputs_border_thickness": 1,
+      "inputs_border_opacity": 55,
+      "inputs_radius": 0,
+      "inputs_shadow_opacity": 0,
+      "inputs_shadow_horizontal_offset": 0,
+      "inputs_shadow_vertical_offset": 4,
+      "inputs_shadow_blur": 5,
+      "card_style": "standard",
+      "card_image_padding": 0,
+      "card_text_alignment": "left",
+      "card_color_scheme": "scheme-2",
+      "card_border_thickness": 0,
+      "card_border_opacity": 10,
+      "card_corner_radius": 0,
+      "card_shadow_opacity": 0,
+      "card_shadow_horizontal_offset": 0,
+      "card_shadow_vertical_offset": 4,
+      "card_shadow_blur": 5,
+      "collection_card_style": "standard",
+      "collection_card_image_padding": 0,
+      "collection_card_text_alignment": "left",
+      "collection_card_color_scheme": "scheme-2",
+      "collection_card_border_thickness": 0,
+      "collection_card_border_opacity": 10,
+      "collection_card_corner_radius": 0,
+      "collection_card_shadow_opacity": 0,
+      "collection_card_shadow_horizontal_offset": 0,
+      "collection_card_shadow_vertical_offset": 4,
+      "collection_card_shadow_blur": 5,
+      "blog_card_style": "standard",
+      "blog_card_image_padding": 0,
+      "blog_card_text_alignment": "left",
+      "blog_card_color_scheme": "scheme-2",
+      "blog_card_border_thickness": 0,
+      "blog_card_border_opacity": 10,
+      "blog_card_corner_radius": 0,
+      "blog_card_shadow_opacity": 0,
+      "blog_card_shadow_horizontal_offset": 0,
+      "blog_card_shadow_vertical_offset": 4,
+      "blog_card_shadow_blur": 5,
+      "text_boxes_border_thickness": 0,
+      "text_boxes_border_opacity": 10,
+      "text_boxes_radius": 0,
+      "text_boxes_shadow_opacity": 0,
+      "text_boxes_shadow_horizontal_offset": 0,
+      "text_boxes_shadow_vertical_offset": 4,
+      "text_boxes_shadow_blur": 5,
+      "media_border_thickness": 1,
+      "media_border_opacity": 5,
+      "media_radius": 0,
+      "media_shadow_opacity": 0,
+      "media_shadow_horizontal_offset": 0,
+      "media_shadow_vertical_offset": 4,
+      "media_shadow_blur": 5,
+      "popup_border_thickness": 1,
+      "popup_border_opacity": 10,
+      "popup_corner_radius": 0,
+      "popup_shadow_opacity": 5,
+      "popup_shadow_horizontal_offset": 0,
+      "popup_shadow_vertical_offset": 4,
+      "popup_shadow_blur": 5,
+      "drawer_border_thickness": 1,
+      "drawer_border_opacity": 10,
+      "drawer_shadow_opacity": 0,
+      "drawer_shadow_horizontal_offset": 0,
+      "drawer_shadow_vertical_offset": 4,
+      "drawer_shadow_blur": 5,
+      "badge_position": "bottom left",
+      "badge_corner_radius": 40,
+      "sale_badge_color_scheme": "scheme-4",
+      "sold_out_badge_color_scheme": "scheme-3",
+      "brand_headline": "",
+      "brand_description": "<p></p>",
+      "brand_image_width": 100,
+      "social_twitter_link": "",
+      "social_facebook_link": "",
+      "social_pinterest_link": "",
+      "social_instagram_link": "",
+      "social_tiktok_link": "",
+      "social_tumblr_link": "",
+      "social_snapchat_link": "",
+      "social_youtube_link": "",
+      "social_vimeo_link": "",
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": false,
+      "predictive_search_show_price": false,
+      "currency_code_enabled": true,
+      "cart_type": "notification",
+      "show_vendor": false,
+      "show_cart_note": false,
+      "cart_drawer_collection": "",
+      "cart_color_scheme": "scheme-1"
+    }
+  }
+}

@@ -1,22 +1,93 @@
-  <section class="newsletter">
+<section class="newsletter">
   <div class="paper-bottom"></div>
   <div class="newsletter-content-wrapper">
-    <h3 class="subheadline">10% OFF YOUR FIRST ORDER</h3>
-    <h2>Sign Up For Our Newsletter</h2>
-    <div class="newsletter-form-wrapper">
-      <form method="post" action="/contact#contact_form" id="ContactFooter" accept-charset="UTF-8" class="newsletter-form">
-        <input type="hidden" name="form_type" value="customer">
-        <input type="hidden" name="utf8" value="✓">
+    
+    <!-- Success Message -->
+    {% if form.posted_successfully? %}
+      <div class="success-message show">
+        <span class="success-icon">✅</span>
+        <h3>Successfully Signed Up!</h3>
+        <p>Thank you for subscribing to our newsletter. Your 10% discount code will be sent to your email shortly!</p>
+      </div>
+    {% else %}
+      <!-- Only show form content if not successfully submitted -->
+      <h3>10% OFF YOUR FIRST ORDER</h3>
+      <h2>Sign Up For Our Newsletter</h2>
+      
+      <div class="newsletter-form-wrapper">
+        {% form 'customer', id: 'ContactFooter', class: 'newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          
+          <!-- Error Messages -->
+          {% if form.errors %}
+            <div class="form-errors">
+              {% for error in form.errors %}
+                <p>{{ error | first | capitalize }}: {{ error | last }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
 
-        <input type="email" name="contact[email]" class="rounded-input" placeholder="Enter your email address" required>
-        
-        <input type="text" name="contact[first_name]" class="rounded-input" placeholder="Enter your first name">
+          <input type="email" 
+                 name="contact[email]" 
+                 placeholder="Enter your email address" 
+                 value="{{ form.email }}"
+                 required>
+          
+          <input type="text" 
+                 name="contact[first_name]" 
+                 placeholder="Enter your first name"
+                 value="{{ form.first_name }}">
 
-        <div class="red-btn-wrapper" id="newsletter-signup-button">
-          <button type="submit" class="red-btn">Sign Up Now</button>
-        </div>
-      </form>
-    </div>
+          <div class="red-btn-wrapper" id="newsletter-signup-button">
+            <button type="submit" class="red-btn">Sign Up Now</button>
+          </div>
+        {% endform %}
+      </div>
+    {% endif %}
+    
   </div>
 </section>
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('ContactFooter');
+  
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      const submitButton = this.querySelector('.red-btn');
+      const formElement = this;
+      
+      // Add loading state to form wrapper
+      formElement.classList.add('loading');
+      
+      // Add loading state to button
+      submitButton.style.opacity = '0.7';
+      submitButton.style.cursor = 'not-allowed';
+      submitButton.disabled = true;
+      
+      // Add loading spinner
+      submitButton.innerHTML = 'Signing Up... <span style="display: inline-block; width: 16px; height: 16px; border: 2px solid transparent; border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; margin-left: 8px;"></span>';
+      
+      // Form will submit normally - Shopify handles the rest
+    });
+  }
+  
+  // Auto-scroll to success message if it exists
+  const successMessage = document.querySelector('.success-message.show');
+  if (successMessage) {
+    setTimeout(function() {
+      successMessage.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+      });
+    }, 100);
+  }
+});
+</script>
+
+<style>
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>

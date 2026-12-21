@@ -1,0 +1,126 @@
+{% if section.settings.show_announcement %}
+<div class="announcement-bar" style="background-color: {{ section.settings.background_color }};">
+  <div class="announcement-bar__container">
+    {% if section.settings.announcement_link != blank %}
+      <a href="{{ section.settings.announcement_link }}" class="announcement-bar__content announcement-bar__content--link">
+        <span class="announcement-bar__text" style="color: {{ section.settings.text_color }};">
+          {{ section.settings.announcement_text }}
+        </span>
+      </a>
+    {% else %}
+      <div class="announcement-bar__content">
+        <span class="announcement-bar__text" style="color: {{ section.settings.text_color }};">
+          {{ section.settings.announcement_text }}
+        </span>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<style>
+.announcement-bar {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  position: relative;
+  z-index: 1001;
+}
+
+.site-header {
+  position: relative;
+  z-index: 1000;
+}
+
+.announcement-bar__container {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.announcement-bar__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+}
+
+.announcement-bar__content--link {
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.announcement-bar__content--link:hover {
+  opacity: 0.8;
+}
+
+.announcement-bar__text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .announcement-bar {
+    padding: 0.4rem 0.75rem;
+  }
+  
+  .announcement-bar__text {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .announcement-bar {
+    padding: 0.35rem 0.5rem;
+  }
+  
+  .announcement-bar__text {
+    font-size: 0.75rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over $50!"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Announcement link (optional)",
+      "info": "Leave blank for no link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#4C1E0F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ]
+}
+{% endschema %}
