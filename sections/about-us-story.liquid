@@ -11,9 +11,10 @@
                 <h2>Let's Take An Adventure Together</h2>
             </div>
 
-            <div class="timeline-container">
-                <!-- Timeline road background -->
-                <div class="timeline-road"></div>
+            <div class="timeline-container" data-timeline>
+              <div class="timeline-track">
+                <!-- The road runs the height of the track: first stop to last stop -->
+                <div class="timeline-road" aria-hidden="true"></div>
                 
                 <!-- Timeline items -->
                 <div class="timeline-item timeline-left">
@@ -59,6 +60,8 @@
                     </div>
                 </div>
 
+              </div>
+
                 <div class="timeline-item timeline-left last-timeline-item">
                     <div class="adventure-card blue-card last-adventure-card">
                         <div class="flavor-text">
@@ -71,16 +74,51 @@
 
                     <div class="last-adventure-card biking-image-wrapper">
                         {% if section.settings.image != blank %}
-                        <img src="{{ section.settings.image | image_url }}" alt="{{ section.settings.image_alt }}" class="adventure-image">
+                        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.image_alt | escape }}" class="adventure-image" loading="lazy" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}">
                         {% else %}
-                        <img src="{{ 'biking.png' | asset_url }}" alt="Placeholder Image" class="adventure-image">
+                        <img src="{{ 'biking.png' | asset_url }}" alt="Jason on his bike" class="adventure-image" loading="lazy" width="1252" height="1178">
                         {% endif %}
-                        <div class="text-bubble blue-text-bubble">Chocolate Crunch Bar</div>
+                        <div class="text-bubble blue-text-bubble" aria-hidden="true">Chocolate Crunch Bar</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+<script>
+  /* Bike trail: the road draws itself down the page as you scroll, and each stop
+     pops in as the road reaches it. Without JS (or with reduced motion) the
+     road and cards simply show in full. */
+  (function () {
+    const timeline = document.currentScript.previousElementSibling.querySelector('[data-timeline]');
+    if (!timeline || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const track = timeline.querySelector('.timeline-track');
+    const road = timeline.querySelector('.timeline-road');
+    const stops = timeline.querySelectorAll('.timeline-item');
+    timeline.classList.add('is-animated');
+
+    let ticking = false;
+    function draw() {
+      ticking = false;
+      const rect = track.getBoundingClientRect();
+      // Road "front" sits 65% of the way down the screen
+      const front = window.innerHeight * 0.65 - rect.top;
+      const progress = Math.min(Math.max(front / rect.height, 0), 1);
+      road.style.setProperty('--road-progress', (progress * 100).toFixed(2) + '%');
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    draw();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    stops.forEach((stop) => io.observe(stop));
+  })();
+</script>
 
     {% schema %}
 {

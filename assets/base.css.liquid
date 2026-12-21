@@ -41,6 +41,11 @@
   transition: all 0.3s ease;
 }
 
+/* Nothing on the page may push it sideways (tablet "wiggle" scroll) */
+html, body {
+  overflow-x: clip;
+}
+
 /* Typography */
 body, p, li, .site-footer, .product-description {
   font-family: 'Poppins', sans-serif;
@@ -318,7 +323,7 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
 .value-carousel {
     margin-top: -75px;
     background-image: url({{ 'value-carousel-bg.svg' | asset_url }});
-    background-size: cover;
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     min-height: 370px;
@@ -333,7 +338,8 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
 
 .value-carousel-track {
     display: flex;
-    animation: infiniteScroll 15s linear infinite;
+    width: max-content;
+    animation: infiniteScroll 45s linear infinite;
     will-change: transform;
 }
 
@@ -551,7 +557,8 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   display:block;
   position: absolute;
   bottom: 0;
-  width: calc(100% + 2px);
+  left: 0;
+  width: 100%;
   z-index: 1;
   margin-bottom: -5px;
 }
@@ -796,10 +803,10 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
 
 .testimonials {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 30px;
   align-items: start;
-  padding-bottom: 150px; 
+  padding-bottom: 100px; 
   margin-top: 50px;
   max-width: 1200px; /* Optional: contain the width */
   width: 100%;
@@ -809,7 +816,8 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
   display: flex;
   flex-direction: column;
   align-items: flex-start; /* Changed from 'left' to proper value */
-  width: clamp(280px, 100%, 1000px);
+  width: 100%;
+  min-width: 0;
   background: var(--background-color);
   border-radius: 40px;
   padding: 52px 46px;
@@ -853,7 +861,6 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
    }
 
   .testimonials {
-    grid-template-columns: 1fr;
     gap: 20px;
     width: 100%;
   }
@@ -885,6 +892,12 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
     padding: 30px 25px; /* Smaller padding on mobile */
   }
 
+}
+
+@media (max-width: 900px) {
+  .testimonials {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Rest of your existing CSS stays the same */
@@ -1122,11 +1135,20 @@ a:not(.btn):not(.red-btn):not(.green-btn):not(.orange-btn):hover {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 20px;
     justify-content: space-between;
+}
+
+/* Tablets: four columns don't fit the big numbers — go 2 x 2 */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 760px;
+    }
 }
 
 /* Grid items */
@@ -2327,19 +2349,42 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   margin-top: -100px;
 }
 
+/* Cards size themselves from the row: --per-view cards fill it exactly at every
+   width (the slider JS reads --per-view, so CSS is the only source of truth). */
+.testimonials-section .slider-wrapper {
+  --per-view: 3;
+  --slide-gap: 24px;
+  gap: var(--slide-gap);
+}
+
 .testimonial-slider-card {
-  min-width: 380px;
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--slide-gap)) / var(--per-view));
+  min-width: 0;
   background: var(--cream-white);
   border-radius: 20px;
-  padding: 44px 44px;
-  margin-right: 30px;
+  padding: 40px 36px;
   position: relative;
-  border: 1px solid #FBFDF1
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-slider-card .testimonial-author {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+@media (max-width: 1100px) {
+  .testimonials-section .slider-wrapper { --per-view: 2; }
+}
+
+@media (max-width: 700px) {
+  .testimonials-section .slider-wrapper { --per-view: 1; }
 }
 
 .testimonials-section-wrapper {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .section-header {
@@ -2372,6 +2417,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 .slider-wrapper {
   display: flex;
   transition: transform 0.5s ease-in-out;
+  touch-action: pan-y;
 }
 
 .nav-buttons {
@@ -2395,14 +2441,18 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   transition: all 0.3s ease;
 }
 
-.nav-btn:hover {
-  transform: scale(1.05);
+.nav-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 
 @media (max-width: 768px) {
   .testimonial {
-      min-width: 320px;
       padding: 30px 20px;
   }
 
@@ -2412,8 +2462,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   }
 
   .testimonial-slider-card {
-      min-width: 320px;
-      padding: 30px 20px;
+      padding: 30px 22px;
   }
 
   .testimonial-slider-card p {
@@ -2560,20 +2609,39 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 
 /* Product Card Styles */
 .product-card {
-  background: var(--text-white);
+  /* Card is painted in the product colour; the image box is white on top of it,
+     so nothing white can show around the coloured footer or rounded corners. */
+  background: var(--product-color, var(--deep-brown));
   border-radius: 20px;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  border: 1px solid #f5f5f5;
-  /* Remove fixed height - let content determine size */
+  isolation: isolate;
 }
 
-.product-card:hover {
-  transform: translateY(-1px);
+/* best-sellers / shop grid wrap each card in a div.product-card (the filter JS
+   relies on that class) — make the wrapper a plain box, not a second card */
+div.product-card {
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+@media (hover: hover) {
+  a.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 0 -4px var(--deep-brown);
+  }
+}
+
+a.product-card:focus-visible {
+  outline: 3px solid var(--secondary-red);
+  outline-offset: 4px;
 }
 
 .product-card.hidden {
@@ -2588,6 +2656,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   aspect-ratio: 1 / 1; /* Square aspect ratio - adjust as needed */
   overflow: hidden;
   flex-shrink: 0; /* Prevent image from shrinking */
+  background: var(--text-white);
 }
 
 /* Default image: show entire product */
@@ -2626,12 +2695,16 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 .product-card:hover .product-image--default,
 .product-card:hover .product-image--hover {
   transform: scale(1.05);
-  transition: transform 0.3s ease;
+}
+
+.product-image--default,
+.product-image--hover {
+  transition: opacity 0.3s ease, transform 0.5s ease;
 }
 
 /* Info section - grows with content */
 .product-card__info {
-  padding: 25px 15px 15px 15px;
+  padding: 18px 15px 15px 15px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end; /* Changed from center to flex-start */
@@ -2646,25 +2719,31 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
   flex-shrink: 0; /* Don't shrink */
 }
 
-/* Shape divider styling */
-.custom-shape-divider-top-1754695658 {
+/* Shape divider: a wave in the product colour that rises from the footer into
+   the bottom of the image (was a white wave painted down into the footer,
+   which showed as white whenever the hover photo appeared). */
+.product-card__info .custom-shape-divider-top-1754695658 {
   position: absolute;
-  top: 0;
+  top: auto;
+  bottom: calc(100% - 1px);
   left: 0;
   width: 100%;
   overflow: hidden;
   line-height: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
-.custom-shape-divider-top-1754695658 svg {
+.product-card__info .custom-shape-divider-top-1754695658 svg {
   position: relative;
   display: block;
   width: calc(100% + 1.3px);
-  height: 7px; /* Adjust divider height as needed */
+  height: 10px;
+  transform: rotate(180deg);
 }
 
-.custom-shape-divider-top-1754695658 .shape-fill {
-  fill: var(--text-white, #FFFFFF);
+.product-card__info .custom-shape-divider-top-1754695658 .shape-fill {
+  fill: var(--product-color, var(--deep-brown));
 }
 
 /* Title styling - allows for growth */
@@ -2753,8 +2832,8 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     align-self: flex-end;
   }
   
-  .custom-shape-divider-top-1754695658 svg {
-    height: 7px;
+  .product-card__info .custom-shape-divider-top-1754695658 svg {
+    height: 8px;
   }
 }
 
@@ -3437,7 +3516,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     transform: translate(5px, -5px); /* Reset transform for mobile */
   }
 
-  .testimonial {
+  .pink-testimonial-wrapper .testimonial {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3472,7 +3551,7 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 .about-us-adventure {
     background-color: var(--cream-white);
     position:relative;
-    padding: 250px 0 0 0;
+    padding: 180px 0 60px 0;
 }
 
 .brown-top-divider {
@@ -3555,8 +3634,13 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     position: relative;
     max-width: 1200px;
     padding: 0 40px;
-    margin: 50px auto;
+    margin: 20px auto 0;
     width: 100%;
+}
+
+/* The stops that sit on the road; the road is sized to exactly this box */
+.timeline-track {
+    position: relative;
 }
 
 .adventure-card {
@@ -3571,30 +3655,57 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 
 
 
-/* Timeline Road Background */
+/* Timeline Road Background — stretched to the track so it always starts at the
+   first stop and ends at the last one, whatever the card heights are */
 .timeline-road {
     position: absolute;
     left: 0;
-    top: 0;
+    top: -40px;
     right: 0;
-    bottom: 0;
+    bottom: -40px;
     margin: 0 auto;
     width: 461px;
+    max-width: 100%;
     background-image: url('{{ "road-background.png" | asset_url }}');
-    background-size: contain;
+    background-size: 100% 100%;
     background-position: top center;
     background-repeat: no-repeat;
     z-index: 1;
+    pointer-events: none;
 }
 
+/* Scroll-drawn road (JS adds .is-animated and updates --road-progress) */
+.is-animated .timeline-road {
+    clip-path: inset(0 0 calc(100% - var(--road-progress, 0%)) 0);
+    transition: none;
+}
 
 /* Timeline Items */
 .timeline-item {
     position: relative;
-    margin: 10px 0 80px 0;
+    margin: 0 0 48px 0;
     display: flex;
     align-items: center;
     z-index: 3;
+}
+
+.timeline-track .timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Stops pop in as the road reaches them */
+.is-animated .timeline-item {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.is-animated .timeline-left { transform: translate(-30px, 40px); }
+.is-animated .timeline-right { transform: translate(30px, 40px); }
+
+.is-animated .timeline-item.is-visible {
+    opacity: 1;
+    transform: none;
 }
 
 /* Left side items */
@@ -3619,11 +3730,12 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    align-items: top;
+    align-items: stretch;
     padding: 0;
-    gap: 25px;
+    gap: 40px;
     max-width: 1200px;
-    margin-top: 400px;
+    margin-top: 120px;
+    margin-bottom: 0;
 }
 
 .last-timeline-item .last-adventure-card {
@@ -3638,20 +3750,19 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     position: relative;
 }
 
-.last-timeline-item {
-    align-items: flex-start;
-}
-
 .last-timeline-item .adventure-image {
+    display: block;
     width: 100%;
     height: 100%;
+    min-height: 320px;
     object-fit: cover;
     border-radius: 20px;
     transform: translate(10px, -10px);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.biking-image-wrapper img:hover {
-  transform: translate(15px, -15px);
+.biking-image-wrapper:hover .adventure-image {
+  transform: translate(18px, -18px);
 }
 
 
@@ -3659,7 +3770,6 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
     padding: 0;
     background-color: var(--peppermint-blue);
     border-radius: 20px;
-    transform: translate(10px, -10px);
     position: relative;
 }
 
@@ -3686,7 +3796,6 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 
 .blue-card {
     background-color: var(--peppermint-blue, #4a90e2);
-    margin-top: 150px;
 }
 
 .pink-card {
@@ -3703,7 +3812,32 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
 
 .green-card {
     background-color: var(--mint-green, #2ecc71);
-    margin-top: -60px;
+}
+
+/* Hover moments: cards hop up with a chocolate drop-shadow, the
+   round sticker spins a little */
+.adventure-card {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.flavor-text {
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@media (hover: hover) {
+    .timeline-item .adventure-card:hover {
+        transform: translate(6px, -8px) rotate(-0.6deg);
+        box-shadow: -8px 10px 0 var(--deep-brown);
+    }
+
+    .timeline-right .adventure-card:hover {
+        transform: translate(-6px, -8px) rotate(0.6deg);
+        box-shadow: 8px 10px 0 var(--deep-brown);
+    }
+
+    .adventure-card:hover .flavor-text {
+        transform: translate(50%, -50%) rotate(-12deg) scale(1.08);
+    }
 }
 
 
@@ -3804,43 +3938,55 @@ input[type="email"]::placeholder, .newsletter input[type="text"]::placeholder {
       margin: 20px auto;
   }
 
+  .about-us-adventure {
+      padding: 120px 0 40px 0;
+  }
+
+  .timeline-item {
+      margin-bottom: 32px;
+  }
+
   .last-timeline-item {
       flex-direction: column;
-      align-items: center;
-      margin-top: 0;
+      align-items: stretch;
+      gap: 24px;
+      margin-top: 56px;
   }
 
   .last-timeline-item .last-adventure-card {
       width: 100%;
-      margin-top: 25px;
+      margin-top: 0;
   }
 
-  .timeline-road {
-  margin: 0 auto;
-  width: 100%;             /* stretch to screen width */
-  max-width: 425px;        /* keep same look on desktop */
-  
-  background-image: url('/road-background.png');
-  background-size: cover;  /* fills section, crops if needed */
-  background-position: top center;
-  background-repeat: no-repeat;
+  .last-timeline-item .adventure-image {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+      transform: translate(6px, -6px);
+  }
 
-  z-index: 1;
-  overflow: hidden;        /* ensures children don't spill out */
-}
+  /* Road peeks out between the stacked cards on phones */
+  .timeline-road {
+      width: 260px;
+      max-width: 70%;
+  }
 
 
   .flavor-text {
       position: absolute;
       top: 0;
-      left: 70%;
-      transform: translate(50%, -50%);
+      left: auto;
+      right: 18px;
+      transform: translate(0, -50%);
       width: 75px; /* set an explicit size */
       height: 75px; /* same as width */
   }
 
   .flavor-text p {
       font-size: 12px;
+  }
+
+  .adventure-card:hover .flavor-text {
+      transform: translate(0, -50%) rotate(-12deg);
   }
 
 }
