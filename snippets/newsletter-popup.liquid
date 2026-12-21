@@ -5,7 +5,7 @@
 
 {%- endcomment -%}
 {%- unless customer.accepts_marketing -%}
-<dialog id="jff-popup" autofocus aria-labelledby="jff-popup-title">
+<dialog id="jff-popup" tabindex="-1" aria-labelledby="jff-popup-title">
   <button type="button" class="jff-popup__close" data-jff-close aria-label="Close">&times;</button>
   {%- form 'customer', id: 'JffPopupForm' -%}
     {%- if form.posted_successfully? -%}
@@ -54,6 +54,7 @@
     var get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
     var set = function (s, k, v) { try { v === null ? s.removeItem(k) : s.setItem(k, v); } catch (e) {} };
     var seen = function (days) { set(localStorage, KEY, Date.now() + days * 864e5); };
+    var open = function () { popup.showModal(); popup.focus(); }; // Focus the popup itself, not its close button.
     var result = popup.querySelector('[data-jff-result]');
 
     popup.querySelector('[data-jff-close]').addEventListener('click', function () { popup.close(); });
@@ -63,10 +64,10 @@
     // Back from our own submit: show the code (or the error). The footer form shares Shopify's result, so check it was ours.
     if (get(sessionStorage, SENT)) {
       set(sessionStorage, SENT, null);
-      if (result) { seen(result.dataset.jffResult === 'success' ? 365 : 14); popup.showModal(); return; }
+      if (result) { seen(result.dataset.jffResult === 'success' ? 365 : 14); open(); return; }
     }
     if (result || Number(get(localStorage, KEY)) > Date.now()) return;
-    setTimeout(function () { if (!document.querySelector('dialog[open]')) { seen(14); popup.showModal(); } }, 5000);
+    setTimeout(function () { if (!document.querySelector('dialog[open]')) { seen(14); open(); } }, 5000);
   })();
 </script>
 {%- endunless -%}
